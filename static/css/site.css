@@ -685,7 +685,7 @@ textarea:focus-visible {
   width: 9rem;
   flex: none;
 }
-.result-card h3 {
+.result-card__heading {
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
@@ -1708,4 +1708,52 @@ textarea:focus-visible {
 .todo--below {
   display: inline-block;
   margin-top: var(--space-2);
+}
+
+/* Tablas que en móvil se leen fila a fila */
+@media (max-width: 39.99em) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack th,
+  .table--stack td {
+    display: block;
+    width: 100%;
+  }
+  .table--stack tr {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .table--stack th[scope="row"] {
+    border: 0;
+    padding: 0 0 var(--space-2);
+    font-size: 1.05rem;
+    white-space: normal;
+  }
+  .table--stack td {
+    border: 0;
+    padding: var(--space-1) 0;
+  }
+  .table--stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--c-text-2);
+  }
+  .table--stack td.num {
+    white-space: normal;
+  }
+}
+/* Dos secciones grises seguidas: sin doble espacio entre ellas */
+.section--alt + .section--alt {
+  padding-top: 0;
 }

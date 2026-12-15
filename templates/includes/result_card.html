@@ -12,7 +12,7 @@
       <p class="level level--{{ example.level }}">{{ example.level|level_label }}</p>
     </div>
   </div>
-  <h3>Exposiciones principales</h3>
+  <p class="result-card__heading">Exposiciones principales</p>
   <ul class="exposure-mini">
     {% for e in example.top_exposures %}
     <li>{% icon e.area %}<span>{{ e.title }}</span></li>

@@ -68,7 +68,8 @@ PROD_ENV = {
 
 
 def run_manage(*args, **env):
-    full_env = {k: v for k, v in os.environ.items() if k not in PROD_ENV}
+    skip = {*PROD_ENV, "DJANGO_ALLOW_ASYNC_UNSAFE"}
+    full_env = {k: v for k, v in os.environ.items() if k not in skip}
     full_env.update(env)
     return subprocess.run(  # noqa: S603 (comando fijo)
         [sys.executable, "manage.py", *args],
