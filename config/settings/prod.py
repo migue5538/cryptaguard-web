@@ -35,3 +35,9 @@ if TRUSTED_PROXY_COUNT > 0:  # noqa: F405
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 ADMIN_REQUIRE_2FA = True
+
+# Valores que en desarrollo pueden quedarse en [TODO], pero no en producción.
+for _name in ("DEFAULT_FROM_EMAIL", "NOTIFY_EMAIL", "SECURITY_CONTACT"):
+    _value = globals()[_name]
+    if not _value or "[TODO" in _value:
+        raise ImproperlyConfigured(f"{_name} es obligatoria en producción.")

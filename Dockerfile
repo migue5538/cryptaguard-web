@@ -16,6 +16,7 @@ COPY . .
 RUN SECRET_KEY=build-only-$(python -c "import secrets;print(secrets.token_hex(32))") \
     IP_HASH_SALT=build-only-salt-000 DATABASE_URL=sqlite:////tmp/build.db \
     EMAIL_HOST=x EMAIL_HOST_USER=x EMAIL_HOST_PASSWORD=x ADMIN_URL=build/ ALLOWED_HOSTS=x \
+    DEFAULT_FROM_EMAIL=build@x NOTIFY_EMAIL=build@x SECURITY_CONTACT=mailto:build@x \
     python manage.py collectstatic --noinput
 
 RUN useradd --create-home --uid 10001 app && chown -R app /app

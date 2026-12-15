@@ -153,7 +153,9 @@ SCORE_RETENTION_DAYS = env.int("SCORE_RETENTION_DAYS", default=180)
 # Número de proxies de confianza delante de la app (0 = usar REMOTE_ADDR).
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
 # Muestra el aviso «Texto pendiente de revisión legal» en las páginas legales.
-SHOW_LEGAL_DRAFT_NOTICE = False
+# Aviso «Texto pendiente de revisión legal» y [TODO] de configuración visibles hasta que
+# la asesoría legal revise los textos. Ponlo a False solo entonces.
+SHOW_LEGAL_DRAFT_NOTICE = env.bool("SHOW_LEGAL_DRAFT_NOTICE", default=True)
 
 RATE_LIMITS = {
     "form": (5, 60 * 10),

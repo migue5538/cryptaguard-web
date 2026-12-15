@@ -6,7 +6,7 @@ Fecha: 15/12/2026. Todo se ejecuta en local; nada se ha desplegado.
 
 | Qué | Cómo | Resultado |
 | --- | --- | --- |
-| Unitarias e integración (motor, cuestionario, flujo, atribución, leads, admin, 2FA, cabeceras, `check --deploy`, comandos, páginas) | `.\tasks.ps1 test` | 112 en verde |
+| Unitarias e integración (motor, cuestionario, flujo, atribución, leads, admin, 2FA, cabeceras en test y en producción (HSTS, redirección a HTTPS), `check --deploy`, comandos, páginas) | `.\tasks.ps1 test` | 116 en verde |
 | Lint y formato | `.\tasks.ps1 lint` | Sin avisos |
 | Capturas de todas las páginas a 1.440 y 390 px, sin desbordes horizontales ni errores de consola | `.\tasks.ps1 screenshots` | 30 capturas en `docs/screenshots/` |
 | Accesibilidad con axe-core local (WCAG 2.0/2.1/2.2 A y AA) en todas las páginas, el resultado y un formulario con errores | `.\tasks.ps1 e2e` | Sin violaciones |
@@ -29,7 +29,7 @@ Fecha: 15/12/2026. Todo se ejecuta en local; nada se ha desplegado.
 Avisos que quedan, y por qué:
 
 - **Compresión del HTML**: `runserver` no comprime. Los estáticos ya salen comprimidos (WhiteNoise, gzip y brotli). El HTML debe comprimirlo el proxy o la plataforma; no uso `GZipMiddleware` de Django porque comprimir HTML con el token CSRF expone a BREACH.
-- **CSS que bloquea el renderizado** (unos 600 ms en 4G simulada): es un único `site.css` de unos 9 KiB comprimido. Partirlo o incrustar el CSS crítico obligaría a relajar la CSP (`style-src 'unsafe-inline'`), y no compensa.
+- **CSS que bloquea el renderizado** (unos 600 ms en 4G simulada): es un único `site.css` de unos 7 KiB comprimido con gzip (6 KiB con brotli). Partirlo o incrustar el CSS crítico obligaría a relajar la CSP (`style-src 'unsafe-inline'`), y no compensa.
 
 ## Revisión visual
 

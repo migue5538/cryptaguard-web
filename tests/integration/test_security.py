@@ -64,6 +64,9 @@ PROD_ENV = {
     "ADMIN_URL": "gestion-interna/",
     "ALLOWED_HOSTS": "cryptaguard.example",
     "SITE_URL": "https://cryptaguard.example",
+    "DEFAULT_FROM_EMAIL": "CryptaGuard <hola@cryptaguard.example>",
+    "NOTIFY_EMAIL": "equipo@cryptaguard.example",
+    "SECURITY_CONTACT": "mailto:seguridad@cryptaguard.example",
 }
 
 
@@ -89,7 +92,13 @@ def test_check_deploy_sin_avisos():
 
 @pytest.mark.parametrize(
     "override",
-    [{"SECRET_KEY": ""}, {"ADMIN_URL": "admin/"}, {"IP_HASH_SALT": "corta"}],
+    [
+        {"SECRET_KEY": ""},
+        {"ADMIN_URL": "admin/"},
+        {"IP_HASH_SALT": "corta"},
+        {"NOTIFY_EMAIL": "[TODO]"},
+        {"SECURITY_CONTACT": ""},
+    ],
 )
 def test_prod_no_arranca_mal_configurado(override):
     env = {**PROD_ENV, **override}
@@ -97,6 +106,39 @@ def test_prod_no_arranca_mal_configurado(override):
     r = run_manage("check", **env)
     assert r.returncode != 0
     assert "ImproperlyConfigured" in r.stderr
+
+
+PROD_HEADERS_SCRIPT = """
+import json
+from django.test import Client
+r = Client().get("/aviso-legal/", secure=True, HTTP_HOST="cryptaguard.example")
+print(json.dumps({"status": r.status_code, **{k: v for k, v in r.headers.items()}}))
+"""
+
+
+def test_cabeceras_en_produccion():
+    r = run_manage("shell", "-c", PROD_HEADERS_SCRIPT, **PROD_ENV)
+    assert r.returncode == 0, r.stderr
+    import json
+
+    h = json.loads(r.stdout.strip().splitlines()[-1])
+    assert h["status"] == 200
+    assert h["Strict-Transport-Security"] == "max-age=31536000; includeSubDomains; preload"
+    assert "default-src 'self'" in h["Content-Security-Policy"]
+    assert h["X-Frame-Options"] == "DENY"
+    assert h["X-Content-Type-Options"] == "nosniff"
+    assert h["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert "camera=()" in h["Permissions-Policy"]
+
+
+def test_produccion_redirige_a_https():
+    script = (
+        "from django.test import Client;"
+        "r = Client().get('/', HTTP_HOST='cryptaguard.example');"
+        "print(r.status_code, r['Location'])"
+    )
+    r = run_manage("shell", "-c", script, **{**PROD_ENV, "SECURE_SSL_REDIRECT": "True"})
+    assert r.stdout.split()[-2:] == ["301", "https://cryptaguard.example/"], r.stderr
 
 
 # ---------- 2FA del admin ----------
