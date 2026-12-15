@@ -6,7 +6,7 @@ app_name = "core"
 
 urlpatterns = [
     path("", views.home, name="home"),
-    path("servicios/", views.page("core/services.html"), name="services"),
+    path("servicios/", views.page("core/services.html", views.services_context), name="services"),
     path("despachos/", views.partners, name="partners"),
     path("quienes-somos/", views.page("core/about.html"), name="about"),
     path("contacto/", views.contact, name="contact"),

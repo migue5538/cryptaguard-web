@@ -1,2 +1,120 @@
 {% extends "base.html" %}
-{% block content %}<section class="section"><div class="container"><h1>services</h1></div></section>{% endblock %}
+{% load cg %}
+{% block title %}Servicios: Snapshot, Assessment y Monitor | CryptaGuard{% endblock %}
+{% block description %}Snapshot de 249 € con 3 acciones priorizadas, Assessment de 750 a 1.500 € con plan a 90 días y Monitor desde 99 €/mes. Empieza gratis con el Score.{% endblock %}
+{% block og_title %}Servicios de CryptaGuard{% endblock %}
+{% block head %}{% for s in services_ld %}{% ld_json s %}{% endfor %}{% ld_json faq_ld %}{% endblock %}
+{% block content %}
+<section class="section page-head">
+  <div class="container">
+    <h1>Servicios</h1>
+    <p class="lead">Empiezas gratis con el Score. Si quieres un plan para corregir lo importante, eliges hasta dónde llegar.</p>
+  </div>
+</section>
+
+<section class="section service" id="snapshot">
+  <div class="container grid">
+    <div class="span-4 service__aside">
+      <h2>Snapshot</h2>
+      <p class="service__price num">249 €</p>
+      <p class="muted">Pago por adelantado.</p>
+    </div>
+    <div class="span-8 service__body">
+      <p class="service__summary">Un informe de riesgo priorizado para saber qué corregir primero y cuánto puede costarte no hacerlo.</p>
+      <h3>Qué incluye</h3>
+      <ul class="ticks">
+        <li>Informe de riesgo priorizado, en lenguaje de negocio.</li>
+        <li>Las 3 acciones concretas que más reducen tu exposición, en orden.</li>
+        <li>Una llamada de revisión para resolver dudas y decidir los siguientes pasos.</li>
+      </ul>
+      <h3>Para quién es</h3>
+      <p>Para la gerencia de una pyme o de un despacho que ha hecho el Score y quiere un plan corto y claro, sin un proyecto largo.</p>
+      <h3>Plazo</h3>
+      <p><span class="todo">[TODO: plazo de entrega orientativo del Snapshot]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section service section--alt" id="assessment">
+  <div class="container grid">
+    <div class="span-4 service__aside">
+      <h2>Assessment</h2>
+      <p class="service__price num">750–1.500 €</p>
+      <p class="muted">Precio según el tamaño de la empresa.</p>
+    </div>
+    <div class="span-8 service__body">
+      <p class="service__summary">Una evaluación más completa, con alcance cerrado desde el principio y un plan de acción a 90 días.</p>
+      <h3>Qué incluye</h3>
+      <ul class="ticks">
+        <li>Entrevistas guiadas con dirección, administración y, si lo tienes, tu proveedor de IT.</li>
+        <li>Revisión por áreas: pagos, correo, accesos, copias, equipos, datos de clientes y continuidad.</li>
+        <li>Plan de acción a 90 días, con responsables y prioridades.</li>
+        <li>Alcance y precio cerrados antes de empezar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section service" id="monitor">
+  <div class="container grid">
+    <div class="span-4 service__aside">
+      <h2>Monitor</h2>
+      <p class="service__price num">desde 99 €/mes</p>
+      <p class="muted">Disponible próximamente para clientes de Assessment.</p>
+    </div>
+    <div class="span-8 service__body">
+      <p class="service__summary">Seguimiento continuo para que lo corregido siga corregido.</p>
+      <h3>Qué incluye</h3>
+      <ul class="ticks">
+        <li>Seguimiento de controles y de sus evidencias.</li>
+        <li>Revisión trimestral del riesgo con la gerencia.</li>
+        <li>Avisos cuando algo importante cambia.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>Comparativa</h2>
+    <div class="table-wrap">
+      <table class="table compare">
+        <caption class="visually-hidden">Comparativa de Snapshot, Assessment y Monitor</caption>
+        <thead>
+          <tr><th scope="col">Servicio</th><th scope="col">Qué incluye</th><th scope="col">Precio</th><th scope="col">Para quién</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Score</th><td>20 preguntas, índice de riesgo y 3 exposiciones principales</td><td class="num">Gratis</td><td>Cualquier pyme que quiera saber dónde está</td></tr>
+          <tr><th scope="row">Snapshot</th><td>Informe priorizado, 3 acciones y llamada de revisión</td><td class="num">249 €</td><td>Quien quiere un plan corto para empezar</td></tr>
+          <tr><th scope="row">Assessment</th><td>Entrevistas, revisión por áreas y plan a 90 días</td><td class="num">750–1.500 €</td><td>Quien quiere un diagnóstico completo con alcance cerrado</td></tr>
+          <tr><th scope="row">Monitor</th><td>Seguimiento de controles, evidencias y revisión trimestral</td><td class="num">desde 99 €/mes</td><td>Clientes de Assessment que quieren mantenerlo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid">
+    <div class="span-4"><h2>Preguntas frecuentes</h2></div>
+    <div class="span-8">
+      <div class="faq">
+        {% for q, a in faq %}
+        <details class="faq__item">
+          <summary>{{ q }}</summary>
+          <p>{{ a }}{% if forloop.counter == 4 %} <a href="{% url 'core:privacy' %}">Política de privacidad</a>.{% endif %}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt closing">
+  <div class="container">
+    <h2>¿Hablamos?</h2>
+    <p class="lead">En 20 minutos revisamos tu situación y te decimos si te encaja algún servicio.</p>
+    {% include "includes/call_button.html" %}
+  </div>
+</section>
+{% endblock %}

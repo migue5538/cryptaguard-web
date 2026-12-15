@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada | CryptaGuard{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section error-page">
+  <div class="container">
+    <p class="error-page__code num" aria-hidden="true">404</p>
+    <h1>No encontramos esta página</h1>
+    <p class="lead">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/">Volver al inicio</a>
+      <a href="/score/">Hacer el Score gratuito</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section legal">
+  <div class="container">
+    {% if SHOW_LEGAL_DRAFT_NOTICE %}<p class="draft-notice">Texto pendiente de revisión legal</p>{% endif %}
+    <h1>{% block legal_title %}{% endblock %}</h1>
+    <p class="muted small">Versión {{ POLICY_VERSION }}</p>
+    <div class="prose">{% block legal_body %}{% endblock %}</div>
+  </div>
+</section>
+{% endblock %}

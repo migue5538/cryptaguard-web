@@ -34,4 +34,5 @@ class SecurityHeadersMiddleware:
         response.setdefault("Permissions-Policy", settings.PERMISSIONS_POLICY)
         if request.path.startswith(self.admin_prefix):
             response._csp_update = {"style-src": ["'unsafe-inline'"]}
+            response.setdefault("X-Robots-Tag", "noindex, nofollow")
         return response

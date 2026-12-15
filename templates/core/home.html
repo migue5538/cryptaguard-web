@@ -1,9 +1,117 @@
 {% extends "base.html" %}
+{% load cg %}
+{% block title %}CryptaGuard | Riesgo digital de tu pyme, en euros y prioridades{% endblock %}
+{% block description %}Descubre en 15 minutos cuánto riesgo digital tiene tu empresa y qué corregir primero. Score gratuito para pymes de 10 a 100 personas, en lenguaje de negocio.{% endblock %}
+{% block og_title %}Descubre cuánto riesgo digital tiene tu empresa y qué corregir primero{% endblock %}
+{% block head %}{% ld_json organization %}{% endblock %}
 {% block content %}
+<section class="section hero">
+  <div class="container grid hero__grid">
+    <div class="span-7 hero__text">
+      <h1>Descubre cuánto riesgo digital tiene tu empresa y qué corregir primero.</h1>
+      <p class="lead">Un diagnóstico de 15 minutos, en lenguaje de negocio, para pymes de 10 a 100 personas.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/score/{% if attribution_query %}?{{ attribution_query }}{% endif %}">Hacer el Score gratuito</a>
+        <p class="btn-note">Gratis y sin registro. Resultado al momento.</p>
+      </div>
+    </div>
+    <div class="span-5 hero__card">{% include "includes/result_card.html" %}</div>
+  </div>
+</section>
+
+<section class="section section--alt facts">
+  <div class="container">
+    <p class="facts__statement">En 2025, INCIBE gestionó <strong class="num">122.223</strong> incidentes de ciberseguridad, un <strong class="num">26 %</strong> más que el año anterior. <strong class="num">45.445</strong> fueron casos de fraude online.</p>
+    <p class="facts__source small">Fuente: <a href="https://www.incibe.es/incibe/sala-de-prensa/incibe-detecto-mas-de-122000-incidentes-de-ciberseguridad-en-2025" rel="noopener" target="_blank">INCIBE, nota de prensa del 9 de febrero de 2026<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>.</p>
+    <p class="facts__note">El incidente más habitual no es un ataque sofisticado: es un engaño por correo o un pago desviado. Por eso el Score empieza por ahí.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Cómo funciona</h2>
+      <p>Tres pasos. Solo el primero depende de ti.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Haces el Score</h3>
+        <p>20 preguntas sobre cómo trabaja tu empresa: pagos, correo, copias, accesos. Unos 15 minutos y sin tecnicismos.</p>
+      </li>
+      <li class="step">
+        <h3>Ves tus 3 riesgos principales</h3>
+        <p>Un índice de 0 a 100 y las tres exposiciones que más pueden costarte, con lo que conviene hacer en cada una.</p>
+      </li>
+      <li class="step">
+        <h3>Hablamos 20 minutos y decides</h3>
+        <p>Revisamos el resultado contigo. Si quieres un plan priorizado, te proponemos el Snapshot. Si no, te quedas con el Score.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container grid">
+    <div class="span-4">
+      <h2>Qué revisamos</h2>
+      <p class="muted">Siete áreas donde un descuido suele acabar en dinero perdido o en días sin trabajar.</p>
+    </div>
+    <div class="span-8">
+      <dl class="areas">
+        {% for area in areas %}
+        <div class="areas__row">
+          <dt>{% icon area.id %}<span>{{ area.name }}</span></dt>
+          <dd>{{ area.impact }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container grid">
-    <div class="span-7"><h1>Descubre cuánto riesgo digital tiene tu empresa y qué corregir primero.</h1></div>
-    <div class="span-5">{% include "includes/result_card.html" %}</div>
+    <div class="span-4">
+      <h2>Servicios</h2>
+      <p class="muted">Empiezas gratis y pagas solo si quieres el plan de acción.</p>
+      <p><a href="{% url 'core:services' %}">Ver todos los servicios</a></p>
+    </div>
+    <div class="span-8">
+      <ul class="offer-list">
+        <li class="offer">
+          <div><h3>Snapshot</h3><p>Informe de riesgo priorizado con 3 acciones concretas y una llamada de revisión.</p></div>
+          <p class="offer__price num">249 €</p>
+        </li>
+        <li class="offer">
+          <div><h3>Assessment</h3><p>Evaluación con entrevistas guiadas, alcance cerrado y un plan de acción a 90 días.</p></div>
+          <p class="offer__price num">750–1.500 €</p>
+        </li>
+        <li class="offer">
+          <div><h3>Monitor</h3><p>Seguimiento continuo de controles y evidencias, con revisión trimestral. Disponible próximamente.</p></div>
+          <p class="offer__price num">desde 99 €/mes</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy on-dark partner-band">
+  <div class="container grid">
+    <div class="span-7">
+      <h2>¿Tienes una gestoría o asesoría?</h2>
+      <p>Ofrece a tus clientes un diagnóstico de riesgo digital con tu marca, sin montar un departamento de ciberseguridad. Nosotros hacemos las llamadas y te informamos.</p>
+    </div>
+    <div class="span-5 partner-band__cta">
+      <a class="btn btn--light" href="{% url 'core:partners' %}">Ver el piloto para despachos</a>
+    </div>
+  </div>
+</section>
+
+<section class="section closing">
+  <div class="container">
+    <h2>Quince minutos para saber dónde estás</h2>
+    <p class="lead">Mejor descubrirlo ahora que después de un incidente.</p>
+    <p><a class="btn btn--primary" href="/score/{% if attribution_query %}?{{ attribution_query }}{% endif %}">Hacer el Score gratuito</a></p>
   </div>
 </section>
 {% endblock %}

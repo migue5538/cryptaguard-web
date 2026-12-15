@@ -72,3 +72,21 @@ def widget(field, **extra):
     if field.field.required and not field.is_hidden:
         attrs["required"] = True
     return field.as_widget(attrs=attrs)
+
+
+_JSON_ESCAPES = {ord(">"): "\\u003E", ord("<"): "\\u003C", ord("&"): "\\u0026"}
+
+
+@register.simple_tag(takes_context=True)
+def ld_json(context, data):
+    """JSON-LD con el nonce de la CSP (no hay scripts en línea sin nonce)."""
+    import json
+
+    request = context.get("request")
+    nonce = getattr(request, "csp_nonce", "") if request else ""
+    payload = json.dumps(data, ensure_ascii=False).translate(_JSON_ESCAPES)
+    return format_html(
+        '<script type="application/ld+json" nonce="{}">{}</script>',
+        nonce,
+        mark_safe(payload),  # noqa: S308
+    )

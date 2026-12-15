@@ -1,2 +1,40 @@
 {% extends "base.html" %}
-{% block content %}<section class="section"><div class="container"><h1>incident</h1></div></section>{% endblock %}
+{% load cg %}
+{% block title %}¿Estás sufriendo un incidente? Qué hacer ahora | CryptaGuard{% endblock %}
+{% block description %}Pasos inmediatos si tu empresa sufre un ciberincidente y recursos públicos de ayuda: línea 017 de INCIBE y denuncia ante la Policía o la Guardia Civil.{% endblock %}
+{% block content %}
+<section class="section page-head">
+  <div class="container grid">
+    <div class="span-8">
+      <h1>¿Estás sufriendo un incidente ahora?</h1>
+      <p class="lead">Mantén la calma y sigue estos pasos en orden. Lo primero es evitar que el daño crezca.</p>
+      <div class="notice">{% icon "info" %}<p>CryptaGuard no ofrece respuesta a incidentes 24/7. Para ayuda inmediata, usa los recursos públicos de esta página.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid">
+    <div class="span-8">
+      <h2>Qué hacer ahora</h2>
+      <ol class="incident-steps">
+        <li><h3>No pagues</h3><p>Ni rescates ni transferencias urgentes que no hayas podido confirmar por teléfono con un número que ya conocías.</p></li>
+        <li><h3>Desconecta el equipo de la red, sin apagarlo</h3><p>Quita el cable de red o desactiva el wifi. Si lo apagas, se pierden pistas que ayudan a entender qué ha pasado.</p></li>
+        <li><h3>Cambia las contraseñas desde otro dispositivo</h3><p>Empieza por el correo y la banca online. Hazlo desde un equipo o un móvil que no esté afectado.</p></li>
+        <li><h3>Avisa al banco si hubo pagos</h3><p>Si se ha hecho una transferencia a una cuenta fraudulenta, llama a tu banco cuanto antes: a veces se puede frenar.</p></li>
+        <li><h3>Apunta lo que ha pasado</h3><p>Qué viste, cuándo y en qué equipos. Guarda los correos y mensajes sospechosos sin reenviarlos.</p></li>
+      </ol>
+    </div>
+    <aside class="span-4 help-aside" aria-labelledby="ayuda-publica">
+      <h2 id="ayuda-publica">Ayuda pública</h2>
+      <div class="help-item">
+        <h3>Línea 017 de INCIBE</h3>
+        <p>Línea gratuita y confidencial de ayuda en ciberseguridad para empresas y ciudadanos. Llama al <a href="tel:017">017</a>.</p>
+      </div>
+      <div class="help-item">
+        <h3>Denuncia</h3>
+        <p>Si ha habido fraude o robo de datos, presenta denuncia ante la Policía Nacional, la Guardia Civil o la policía autonómica que corresponda.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

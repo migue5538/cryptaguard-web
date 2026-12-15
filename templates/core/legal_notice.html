@@ -1,2 +1,33 @@
-{% extends "base.html" %}
-{% block content %}<section class="section"><div class="container"><h1>legal_notice</h1></div></section>{% endblock %}
+{% extends "core/legal_base.html" %}
+{% block title %}Aviso legal | CryptaGuard{% endblock %}
+{% block description %}Aviso legal del sitio web de CryptaGuard.{% endblock %}
+{% block legal_title %}Aviso legal{% endblock %}
+{% block legal_body %}
+<h2>Titular del sitio web</h2>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), se informa de los datos del titular:</p>
+<ul>
+  <li>Titular: <span class="todo">[TODO: razón social o nombre del titular]</span></li>
+  <li>NIF: <span class="todo">[TODO: NIF]</span></li>
+  <li>Domicilio: <span class="todo">[TODO: domicilio]</span></li>
+  <li>Correo de contacto: <span class="todo">[TODO: correo de contacto]</span></li>
+  <li>Datos registrales: <span class="todo">[TODO: Registro Mercantil, si procede]</span></li>
+</ul>
+
+<h2>Objeto</h2>
+<p>Este sitio informa sobre los servicios de CryptaGuard y ofrece un cuestionario gratuito (el Score) que estima de forma orientativa el riesgo digital de una empresa a partir de sus respuestas.</p>
+
+<h2>Naturaleza orientativa del Score</h2>
+<p>El resultado del Score se basa exclusivamente en las respuestas facilitadas por la persona usuaria. No es una auditoría, no constituye asesoramiento profesional individualizado y no garantiza la seguridad de ninguna empresa. Las decisiones que se tomen a partir de él son responsabilidad de quien las toma.</p>
+
+<h2>Propiedad intelectual</h2>
+<p>Los textos, el diseño, el cuestionario y su metodología son de CryptaGuard o se usan con autorización. Las tipografías Archivo e IBM Plex Sans se distribuyen con licencia SIL Open Font License. No se permite su reproducción con fines comerciales sin autorización.</p>
+
+<h2>Enlaces externos</h2>
+<p>Este sitio enlaza a fuentes públicas (como INCIBE o el INE) y a un servicio externo de reserva de llamadas. CryptaGuard no es responsable del contenido de esas páginas.</p>
+
+<h2>Seguros</h2>
+<p>CryptaGuard no es mediador de seguros, no vende seguros ni cobra comisiones vinculadas a primas. Si quieres contratar un ciberseguro, podemos ayudarte a documentar tu riesgo y derivarte a un corredor autorizado.</p>
+
+<h2>Legislación aplicable</h2>
+<p>Este aviso se rige por la legislación española. <span class="todo">[TODO: fuero aplicable, a revisar por asesoría legal]</span></p>
+{% endblock %}

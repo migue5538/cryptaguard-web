@@ -11,6 +11,7 @@ from apps.leads.ratelimit import is_limited
 from apps.leads.services import create_inquiry, create_lead
 from scoring.questions import get_questionnaire
 
+from . import content
 from .examples import area_rows, example_result
 
 
@@ -18,15 +19,23 @@ def home(request):
     return render(
         request,
         "core/home.html",
-        {"example": example_result(), "areas": get_questionnaire().areas},
+        {
+            "example": example_result(),
+            "areas": get_questionnaire().areas,
+            "organization": content.organization(),
+        },
     )
 
 
-def page(template):
+def page(template, extra=None):
     def view(request):
-        return render(request, template)
+        return render(request, template, extra() if extra else {})
 
     return view
+
+
+def services_context():
+    return {"faq": content.FAQ, "services_ld": content.services_ld(), "faq_ld": content.faq_ld()}
 
 
 def _form_view(request, form_class, template, on_valid, done_anchor):

@@ -1,2 +1,60 @@
 {% extends "base.html" %}
-{% block content %}<section class="section"><div class="container"><h1>about</h1></div></section>{% endblock %}
+{% block title %}Quiénes somos y cómo calculamos el Score | CryptaGuard{% endblock %}
+{% block description %}CryptaGuard ayuda a las pymes a entender su riesgo digital en términos de negocio. Quiénes somos, cómo trabajamos y cómo se calcula el Score.{% endblock %}
+{% block content %}
+<section class="section page-head">
+  <div class="container grid">
+    <div class="span-8">
+      <h1>Quiénes somos</h1>
+      <p class="lead">CryptaGuard existe porque la mayoría de las pymes descubre cómo de protegida estaba después de un problema, no antes. Queremos que lo sepas antes, en tu idioma, y con una lista corta de qué hacer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid">
+    <div class="span-4"><h2>Cómo trabajamos</h2></div>
+    <div class="span-8">
+      <dl class="reasons">
+        <div><dt>Lenguaje claro</dt><dd>Hablamos de dinero, de días de actividad y de clientes. Si hace falta un término técnico, lo explicamos en la misma frase.</dd></div>
+        <div><dt>Prioridades, no listas interminables</dt><dd>Te decimos qué corregir primero. Tres acciones bien hechas valen más que cincuenta recomendaciones en un cajón.</dd></div>
+        <div><dt>Sin vender miedo</dt><dd>Informamos con datos y con su fuente. No prometemos seguridad total porque nadie puede prometerla.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>El equipo</h2>
+    <p class="muted">CryptaGuard la fundan tres socios, sin inversión externa.</p>
+    <ul class="people">
+      <li class="person">
+        <span class="person__initials" aria-hidden="true">A</span>
+        <div><h3>Antonio</h3><p class="person__role">Producto y contenidos</p><p><span class="todo">[TODO: apellido y bio breve de Antonio]</span></p></div>
+      </li>
+      <li class="person">
+        <span class="person__initials" aria-hidden="true">MA</span>
+        <div><h3>Miguel A.</h3><p class="person__role">Clientes y ventas</p><p><span class="todo">[TODO: apellido y bio breve de Miguel A.]</span></p></div>
+      </li>
+      <li class="person">
+        <span class="person__initials" aria-hidden="true">J</span>
+        <div><h3>Jesús</h3><p class="person__role">Alianzas con despachos</p><p><span class="todo">[TODO: apellido y bio breve de Jesús]</span></p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="metodologia">
+  <div class="container grid">
+    <div class="span-4"><h2>Cómo se calcula el Score</h2></div>
+    <div class="span-8 prose">
+      <p>El Score tiene 20 preguntas repartidas en 7 áreas: correo y phishing, contraseñas y accesos, copias de seguridad, pagos y fraude del CEO, equipos y actualizaciones, datos de clientes y RGPD, y proveedores y continuidad.</p>
+      <p>Cada pregunta pesa 1, 2 o 3 según el impacto que suele tener en el negocio. Por ejemplo, verificar los cambios de cuenta bancaria pesa más que cifrar los portátiles, porque un pago desviado suele tener un coste directo mucho mayor.</p>
+      <p>Cada respuesta suma riesgo: nada si es una buena práctica, la mitad si es parcial y el máximo si es una mala práctica. «No lo sé» cuenta como tres cuartos del máximo, porque no saberlo también es un riesgo.</p>
+      <p>Con todo ello sale un índice de 0 a 100: de 0 a 34 es un riesgo <strong>bajo</strong>, de 35 a 64 <strong>medio</strong> y de 65 a 100 <strong>alto</strong>. Las tres exposiciones principales son las preguntas que más riesgo suman, con un máximo de una por área.</p>
+      <p>El resultado es orientativo: depende de tus respuestas y no sustituye a una revisión. Las preguntas las revisa <span class="todo">[TODO: quién revisa las preguntas del Score]</span> y se versionan: si cambian, tu resultado se sigue mostrando con la versión con la que lo hiciste.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

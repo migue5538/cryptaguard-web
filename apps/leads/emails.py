@@ -10,12 +10,12 @@ from .security import mask_email
 logger = logging.getLogger(__name__)
 
 
-def calendly_url(level=""):
+def calendly_url(level="", source="score"):
     url = settings.CALENDLY_URL
     if not url.startswith("https://"):
         return ""
     sep = "&" if "?" in url else "?"
-    query = "utm_source=score" + (f"&utm_content={level}" if level else "")
+    query = f"utm_source={source}" + (f"&utm_content={level}" if level else "")
     return f"{url}{sep}{query}"
 
 

@@ -1,6 +1,41 @@
 {% extends "base.html" %}
+{% load cg %}
+{% block title %}Contacto | CryptaGuard{% endblock %}
+{% block description %}Escríbenos o reserva una llamada de 20 minutos para revisar el riesgo digital de tu empresa.{% endblock %}
 {% block content %}
-<section class="section" id="formulario"><div class="container"><h1>Contacto</h1>
-{% if sent %}<div class="form-success" role="status"><h2>Mensaje enviado</h2><p>Te responderemos en cuanto podamos.</p></div>{% else %}{% include "includes/contact_form.html" %}{% endif %}
-</div></section>
+<section class="section page-head">
+  <div class="container grid">
+    <div class="span-7">
+      <h1>Contacto</h1>
+      <p class="lead">Cuéntanos qué necesitas y te respondemos. Si prefieres hablar, reserva una llamada de 20 minutos.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="formulario">
+  <div class="container grid">
+    <div class="span-7">
+      {% if sent %}
+      <div class="form-success" role="status" tabindex="-1" id="confirmacion">
+        <h2>Mensaje enviado</h2>
+        <p>Te responderemos en cuanto podamos, normalmente en uno o dos días laborables.</p>
+      </div>
+      {% else %}
+      {% include "includes/contact_form.html" %}
+      {% endif %}
+    </div>
+    <aside class="span-4 start-8 contact-aside" aria-label="Otras formas de contacto">
+      <h2>Otras formas de contacto</h2>
+      <p><strong>Correo</strong><br><span class="todo">[TODO: correo de contacto]</span></p>
+      <p><strong>Llamada de 20 minutos</strong></p>
+      <p>{% include "includes/call_button.html" %}</p>
+      <div class="incident-callout">
+        {% icon "alert" %}
+        <div>
+          <p><strong>¿Estás sufriendo un incidente ahora?</strong></p>
+          <p><a href="{% url 'core:incident' %}">Qué hacer en los primeros minutos</a></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
 {% endblock %}

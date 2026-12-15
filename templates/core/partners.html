@@ -1,6 +1,90 @@
 {% extends "base.html" %}
+{% block title %}Para gestorías y asesorías: piloto de 30 días | CryptaGuard{% endblock %}
+{% block description %}Ofrece a tus clientes un diagnóstico de riesgo digital con tu marca, sin montar un departamento de ciberseguridad. Piloto de 30 días para gestorías y asesorías.{% endblock %}
+{% block og_title %}Piloto para gestorías y asesorías{% endblock %}
 {% block content %}
-<section class="section" id="solicitar"><div class="container"><h1>Para despachos</h1>
-{% if sent %}<div class="form-success" role="status"><h2>Solicitud de piloto recibida</h2><p>Te escribiremos para proponerte una reunión.</p></div>{% else %}{% include "includes/partner_form.html" %}{% endif %}
-</div></section>
+<section class="section page-head">
+  <div class="container grid">
+    <div class="span-8">
+      <h1>Ofrece a tus clientes un diagnóstico de riesgo digital con tu marca, sin montar un departamento de ciberseguridad.</h1>
+      <p class="lead">Un piloto de 30 días para gestorías y asesorías. Tú compartes un enlace; nosotros hacemos el resto.</p>
+      <p><a class="btn btn--primary" href="#solicitar">Solicitar el piloto</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container grid">
+    <div class="span-4"><h2>Por qué a un despacho le interesa</h2></div>
+    <div class="span-8">
+      <dl class="reasons">
+        <div><dt>Custodias datos de terceros</dt><dd>Datos fiscales, laborales y bancarios de cientos de clientes. Saber cómo de protegido está tu propio despacho es el primer paso.</dd></div>
+        <div><dt>Un servicio nuevo con valor</dt><dd>Tus clientes ya confían en ti para temas que no dominan. Un diagnóstico de riesgo digital encaja en esa relación.</dd></div>
+        <div><dt>Una conversación útil con cada cliente</dt><dd>El resultado da pie a hablar de algo que preocupa a cualquier gerente: no perder dinero ni días de trabajo.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Cómo funciona el piloto de 30 días</h2>
+    </div>
+    <ol class="steps steps--four">
+      <li class="step"><h3>Haces tu propio Score</h3><p>Empiezas por tu despacho, para ver exactamente lo que verán tus clientes.</p></li>
+      <li class="step"><h3>Recibes tu enlace personalizado</h3><p>Un enlace al Score con el nombre de tu despacho. Cada resultado queda asociado a ti.</p></li>
+      <li class="step"><h3>Lo compartes con tus clientes</h3><p>Por correo, en tu boletín o en una reunión. Te damos un texto de ejemplo para enviarlo.</p></li>
+      <li class="step"><h3>Nosotros llamamos y te informamos</h3><p>Hacemos las llamadas de revisión con quien lo pida y te contamos cómo ha ido.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container grid">
+    <div class="span-6">
+      <h2>Lo que no tienes que hacer</h2>
+      <ul class="ticks">
+        <li>Saber de ciberseguridad.</li>
+        <li>Dar soporte técnico a tus clientes.</li>
+        <li>Asumir responsabilidad técnica sobre el resultado: el Score es orientativo y lo explicamos nosotros.</li>
+      </ul>
+    </div>
+    <div class="span-6">
+      <h2>Cómo podría ser a futuro</h2>
+      <p>Después del piloto estamos probando un modelo de marca blanca en el que el despacho ofrece el Monitor a sus clientes. Es un modelo en piloto: las condiciones se acuerdan en la reunión.</p>
+      <figure class="example-box">
+        <figcaption><span class="tag">Ejemplo</span> Un despacho que vende el Monitor a 149 €/mes</figcaption>
+        <table class="table">
+          <tbody>
+            <tr><th scope="row">Precio al cliente</th><td class="num">149 €/mes</td></tr>
+            <tr><th scope="row">Coste por cliente</th><td class="num">99 €/mes</td></tr>
+            <tr><th scope="row">Margen por cliente</th><td class="num">50 €/mes</td></tr>
+            <tr><th scope="row">Plataforma</th><td class="num">99 €/mes</td></tr>
+            <tr><th scope="row">Clientes para cubrir costes</th><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="solicitar">
+  <div class="container grid">
+    <div class="span-5">
+      <h2>Solicitar el piloto</h2>
+      <p class="muted">Cuéntanos quién eres y te escribimos para una reunión de 30 minutos. Sin compromiso.</p>
+    </div>
+    <div class="span-7">
+      {% if sent %}
+      <div class="form-success" role="status" tabindex="-1" id="confirmacion">
+        <h3>Solicitud de piloto recibida</h3>
+        <p>Te escribiremos en los próximos días para proponerte una reunión.</p>
+      </div>
+      {% else %}
+      {% include "includes/partner_form.html" %}
+      {% endif %}
+    </div>
+  </div>
+</section>
 {% endblock %}

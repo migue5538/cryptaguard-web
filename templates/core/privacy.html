@@ -1,2 +1,53 @@
-{% extends "base.html" %}
-{% block content %}<section class="section"><div class="container"><h1>privacy</h1></div></section>{% endblock %}
+{% extends "core/legal_base.html" %}
+{% block title %}Política de privacidad | CryptaGuard{% endblock %}
+{% block description %}Qué datos recoge CryptaGuard, para qué, durante cuánto tiempo y cómo ejercer tus derechos.{% endblock %}
+{% block legal_title %}Política de privacidad{% endblock %}
+{% block legal_body %}
+<h2>Responsable del tratamiento</h2>
+<ul>
+  <li>Responsable: <span class="todo">[TODO: titular]</span>, NIF <span class="todo">[TODO: NIF]</span></li>
+  <li>Domicilio: <span class="todo">[TODO: domicilio]</span></li>
+  <li>Correo de privacidad: <span class="todo">[TODO: correo de privacidad]</span></li>
+</ul>
+
+<h2>Qué datos recogemos y para qué</h2>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th scope="col">Cuándo</th><th scope="col">Datos</th><th scope="col">Finalidad</th><th scope="col">Base jurídica</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Haces el Score</th><td>Tus respuestas, el sector y el tamaño de la empresa. Si llegas por el enlace de un despacho, el despacho que te lo recomienda. No pedimos datos personales.</td><td>Calcular y mostrarte el resultado; medir cuántos Scores llegan por cada despacho.</td><td>Interés legítimo en prestar el servicio solicitado y medirlo de forma agregada.</td></tr>
+    <tr><th scope="row">Pides el resultado por correo</th><td>Nombre, empresa, correo, teléfono (opcional) y tu Score.</td><td>Enviarte el resultado y contactarte sobre él.</td><td>Tu consentimiento (art. 6.1.a RGPD).</td></tr>
+    <tr><th scope="row">Aceptas comunicaciones comerciales</th><td>Nombre y correo.</td><td>Enviarte información sobre nuestros servicios.</td><td>Tu consentimiento, separado del anterior.</td></tr>
+    <tr><th scope="row">Nos escribes o solicitas el piloto</th><td>Los datos del formulario.</td><td>Responder a tu mensaje o solicitud.</td><td>Tu consentimiento.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Con cada consentimiento guardamos el texto que aceptaste, la versión de esta política, la fecha, un resumen cifrado e irreversible de tu dirección IP (nunca la IP en claro) y el tipo de navegador, para poder demostrar que lo diste.</p>
+
+<h2>Despachos que recomiendan el Score</h2>
+<p><span class="todo">[TODO: decidir y describir si se informa al despacho que recomendó el Score de que has hecho el Score o pedido una llamada, qué datos se le comunican y con qué base jurídica. Mientras no se decida, no se comunica ningún dato personal al despacho.]</span></p>
+
+<h2>Cuánto tiempo los conservamos</h2>
+<ul>
+  <li>Scores sin datos de contacto asociados: {{ SCORE_RETENTION_DAYS }} días.</li>
+  <li>Datos de contacto: mientras dure la relación y, como máximo, {{ RETENTION_DAYS }} días desde la última actividad si no llegamos a ser clientes; después se anonimizan.</li>
+  <li>Si retiras el consentimiento o pides la supresión, borramos tus datos salvo los que debamos conservar por obligación legal.</li>
+</ul>
+
+<h2>Quién más trata los datos</h2>
+<p>Usamos proveedores que tratan datos por cuenta nuestra (encargados del tratamiento), con contrato y dentro del Espacio Económico Europeo:</p>
+<ul>
+  <li>Alojamiento de la web: <span class="todo">[TODO: proveedor y país]</span></li>
+  <li>Base de datos: <span class="todo">[TODO: proveedor y país]</span></li>
+  <li>Envío de correo: <span class="todo">[TODO: proveedor y país]</span></li>
+  <li>Reserva de llamadas (solo si usas el enlace): <span class="todo">[TODO: Calendly u otro; revisar transferencias internacionales]</span></li>
+</ul>
+<p>No vendemos ni cedemos tus datos a terceros.</p>
+
+<h2>Tus derechos</h2>
+<p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a <span class="todo">[TODO: correo de privacidad]</span> e indicando qué derecho quieres ejercer. Te responderemos en el plazo de un mes.</p>
+<p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+<h2>Seguridad</h2>
+<p>La web funciona solo con HTTPS, no carga recursos de terceros, no usa analítica ni píxeles de seguimiento, y el acceso a la gestión interna está restringido.</p>
+{% endblock %}
