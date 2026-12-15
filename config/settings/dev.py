@@ -9,3 +9,6 @@ SHOW_LEGAL_DRAFT_NOTICE = True
 
 WHITENOISE_USE_FINDERS = True
 WHITENOISE_AUTOREFRESH = True
+
+# En local se puede entrar sin 2FA; ponlo a True para probarlo.
+ADMIN_REQUIRE_2FA = env.bool("ADMIN_REQUIRE_2FA", default=False)

@@ -1,11 +1,11 @@
 from datetime import timedelta
 
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count, Q
 from django.db.models.functions import TruncWeek
 from django.shortcuts import render
 from django.utils import timezone
 
+from apps.core.admin_site import admin_required
 from apps.score.models import ScoreSubmission
 
 from .models import Lead, Partner
@@ -15,7 +15,7 @@ def _pct(part, total):
     return f"{100 * part / total:.0f} %" if total else "-"
 
 
-@staff_member_required
+@admin_required
 def metrics(request):
     since = timezone.now() - timedelta(weeks=12)
     scores = ScoreSubmission.objects.all()

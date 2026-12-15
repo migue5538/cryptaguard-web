@@ -33,3 +33,5 @@ CSRF_COOKIE_SECURE = True
 # Detrás de un proxy que termina TLS (PaaS, nginx): confiar en X-Forwarded-Proto.
 if TRUSTED_PROXY_COUNT > 0:  # noqa: F405
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+ADMIN_REQUIRE_2FA = True

@@ -8,7 +8,7 @@ switch ($Task) {
     "format"      { & $py -m ruff format .; & $py -m ruff check --fix . }
     "screenshots" { & $py -m pytest -m e2e tests/e2e/test_screenshots.py -p no:cacheprovider }
     "e2e"         { & $py -m pytest -m e2e tests/e2e }
-    "audit"       { & $py -m pip_audit -r requirements.txt }
+    "audit"       { & $py -m pip_audit -r requirements.txt -r requirements-dev.txt }
     default       { Write-Error "Tarea desconocida: $Task" ; exit 1 }
 }
 exit $LASTEXITCODE

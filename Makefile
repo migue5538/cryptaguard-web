@@ -14,4 +14,4 @@ screenshots:
 e2e:
 	$(PY) -m pytest -m e2e tests/e2e
 audit:
-	$(PY) -m pip_audit -r requirements.txt
+	$(PY) -m pip_audit -r requirements.txt -r requirements-dev.txt
