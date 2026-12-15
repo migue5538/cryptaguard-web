@@ -2,8 +2,9 @@ from .base import *  # noqa: F403
 from .base import env
 
 DEBUG = True
-SECRET_KEY = env("SECRET_KEY", default="dev-inseguro-no-usar-en-produccion")
-IP_HASH_SALT = env("IP_HASH_SALT", default="dev-sal")
+# Si .env deja estas variables vacías (como en .env.example), se usan valores de desarrollo.
+SECRET_KEY = env("SECRET_KEY", default="") or "dev-inseguro-no-usar-en-produccion"
+IP_HASH_SALT = env("IP_HASH_SALT", default="") or "dev-sal"
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 WHITENOISE_USE_FINDERS = True

@@ -110,8 +110,12 @@ def test_prod_no_arranca_mal_configurado(override):
 
 PROD_HEADERS_SCRIPT = """
 import json
-from django.test import Client
-r = Client().get("/aviso-legal/", secure=True, HTTP_HOST="cryptaguard.example")
+from django.conf import settings
+from django.test import Client, override_settings
+# Sin collectstatic previo no hay manifiesto: se sirve con el almacenamiento simple.
+simple = {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}
+with override_settings(STORAGES={**settings.STORAGES, "staticfiles": simple}):
+    r = Client().get("/aviso-legal/", secure=True, HTTP_HOST="cryptaguard.example")
 print(json.dumps({"status": r.status_code, **{k: v for k, v in r.headers.items()}}))
 """
 

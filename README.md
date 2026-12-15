@@ -22,42 +22,134 @@ scripts/             check_contrast.py, build_brand_assets.py (OG e icono), shot
 docs/                decisiones.md, verificacion.md, screenshots/
 ```
 
-## Puesta en marcha local
+## Instalación
 
-### Sin Docker (Windows, la que se ha probado)
+Hay dos formas de instalarlo; elige una:
+
+- **A. Con Python** (recomendada para trabajar en el código): sirve en Windows, macOS y Linux. Usa SQLite y no hace falta instalar nada más. Es la que se ha probado de principio a fin.
+- **B. Con Docker**: levanta la web con PostgreSQL 16, igual que en producción. No se ha podido probar en la máquina en la que se desarrolló.
+
+En los dos casos la web queda en **http://127.0.0.1:8000**, el admin en **http://127.0.0.1:8000/gestion/** y los correos salen por la consola en lugar de enviarse.
+
+### Requisitos
+
+| | Windows 10/11 | macOS | Linux (Debian/Ubuntu) |
+| --- | --- | --- | --- |
+| **Git** | [git-scm.com](https://git-scm.com/download/win) | `xcode-select --install` | `sudo apt install git` |
+| **Python 3.12, 3.13 o 3.14** | [python.org](https://www.python.org/downloads/) (marca «Add python.exe to PATH») | [python.org](https://www.python.org/downloads/) o `brew install python@3.13` | `sudo apt install python3 python3-venv python3-pip` |
+| **Docker** (solo opción B) | Docker Desktop | Docker Desktop | Docker Engine con el plugin `docker compose` |
+
+Comprueba las versiones:
 
 ```powershell
-py -m venv .venv   # Python 3.12 o superior (probado con 3.14; la imagen Docker usa 3.13)
-.\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
-.\.venv\Scripts\python -m playwright install chromium
-copy .env.example .env
-.\tasks.ps1 dev
+git --version
+py --version        # Windows
+python3 --version   # macOS y Linux
 ```
 
-`.\tasks.ps1 dev` aplica las migraciones, crea la tabla de caché y arranca en http://127.0.0.1:8000. En Linux o Mac, lo mismo con `make dev` (o `PY=.venv/bin/python make dev`).
+### 1. Descargar el código
 
-En otra terminal:
+El repositorio es privado: tu cuenta de GitHub necesita acceso. Con la [CLI de GitHub](https://cli.github.com/) (`gh auth login` una vez):
 
 ```powershell
+gh repo clone migue5538/cryptaguard-web
+cd cryptaguard-web
+```
+
+O con Git a secas (te pedirá iniciar sesión en GitHub):
+
+```powershell
+git clone https://github.com/migue5538/cryptaguard-web.git
+cd cryptaguard-web
+```
+
+### 2A. Instalación con Python
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python manage.py migrate
+.\.venv\Scripts\python manage.py createcachetable
+.\.venv\Scripts\python manage.py runserver
+```
+
+**macOS y Linux (Terminal)**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py createcachetable
+.venv/bin/python manage.py runserver
+```
+
+El `.env` copiado funciona tal cual en local: las variables vacías toman valores de desarrollo. Los siguientes arranques solo necesitan `runserver` (o `.\tasks.ps1 dev` en Windows y `make dev` en macOS/Linux, que además aplican migraciones pendientes).
+
+Con el servidor en marcha, en **otra terminal** dentro de la carpeta del proyecto, crea tu usuario del admin y un despacho de prueba:
+
+```powershell
+# Windows
 .\.venv\Scripts\python manage.py createsuperuser
 .\.venv\Scripts\python manage.py create_partner "Gestoría Demo" demo --activo
 ```
 
-El admin está en `/gestion/` (o en el `ADMIN_URL` que pongas). Los correos salen por la consola del servidor.
+```bash
+# macOS y Linux
+.venv/bin/python manage.py createsuperuser
+.venv/bin/python manage.py create_partner "Gestoría Demo" demo --activo
+```
 
-### Con Docker (web + PostgreSQL 16)
+Prueba el Score con el enlace del despacho: http://127.0.0.1:8000/score/?p=demo
+
+### 2B. Instalación con Docker
+
+Con Docker Desktop abierto (o el servicio de Docker arrancado en Linux):
 
 ```powershell
 docker compose up --build
+```
+
+La primera vez tarda unos minutos. Cuando veas «Starting development server», en otra terminal:
+
+```powershell
 docker compose exec web python manage.py createsuperuser
 docker compose exec web python manage.py create_partner "Gestoría Demo" demo --activo
 ```
 
-No he podido probar Docker porque no está instalado en esta máquina: revisa que arranca antes de usarlo.
+Para pararlo: `Ctrl+C` y luego `docker compose down`. Los datos de PostgreSQL se conservan en un volumen; `docker compose down -v` los borra.
 
-### Tareas
+### 3. Herramientas de desarrollo (opcional)
 
-| Windows | Linux/Mac | Qué hace |
+Los tests unitarios y de integración no necesitan nada más:
+
+```powershell
+.\.venv\Scripts\python -m pytest     # Windows
+```
+
+```bash
+.venv/bin/python -m pytest           # macOS y Linux
+```
+
+Para las pruebas de extremo a extremo y las capturas hace falta el Chromium de Playwright (unos 150 MB):
+
+```powershell
+.\.venv\Scripts\python -m playwright install chromium          # Windows
+```
+
+```bash
+.venv/bin/python -m playwright install chromium               # macOS
+.venv/bin/python -m playwright install --with-deps chromium   # Linux (instala también librerías del sistema)
+```
+
+Tareas disponibles:
+
+| Windows | macOS y Linux | Qué hace |
 | --- | --- | --- |
 | `.\tasks.ps1 dev` | `make dev` | Migra y arranca el servidor de desarrollo |
 | `.\tasks.ps1 test` | `make test` | Tests unitarios y de integración |
@@ -66,7 +158,42 @@ No he podido probar Docker porque no está instalado en esta máquina: revisa qu
 | `.\tasks.ps1 screenshots` | `make screenshots` | Solo las capturas (en `docs/screenshots/`) |
 | `.\tasks.ps1 audit` | `make audit` | pip-audit de las dependencias |
 
-Nota para Windows: si `pip-audit` falla con «El nombre del archivo o la extensión es demasiado largo», reinstala tomli sin compilar: `.\.venv\Scripts\python -m pip install --force-reinstall --no-binary tomli tomli`.
+`make` viene en macOS (con las herramientas de Xcode) y en Linux (`sudo apt install make`). Si no lo tienes, usa los comandos `python -m …` equivalentes de la tabla.
+
+### Ver la web desde el móvil u otro equipo de tu red
+
+En `.env` (cambia `192.168.1.50` por la IP de tu ordenador):
+
+```text
+ALLOWED_HOSTS=localhost,127.0.0.1,192.168.1.50
+```
+
+Y arranca así:
+
+```powershell
+.\.venv\Scripts\python manage.py runserver 0.0.0.0:8000    # Windows
+```
+
+```bash
+.venv/bin/python manage.py runserver 0.0.0.0:8000          # macOS y Linux
+```
+
+Desde el móvil, conectado a la misma wifi, abre `http://192.168.1.50:8000`. Tu IP la ves con `ipconfig` (Windows), `ipconfig getifaddr en0` (macOS) o `hostname -I` (Linux). Si no carga, permite Python en el cortafuegos cuando el sistema lo pregunte. Usa esto solo en redes de confianza: es el servidor de desarrollo.
+
+### Problemas frecuentes
+
+| Síntoma | Solución |
+| --- | --- |
+| `py` o `python3` no se reconoce | Reinstala Python marcando «Add python.exe to PATH» (Windows) o abre una terminal nueva. En Windows también puedes probar `python` en lugar de `py` |
+| Linux: `ensurepip is not available` al crear el entorno | `sudo apt install python3-venv` y repite `python3 -m venv .venv` |
+| Windows: `.\tasks.ps1` «no está firmado digitalmente» o «la ejecución de scripts está deshabilitada» | Una vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, o úsalo así: `powershell -ExecutionPolicy Bypass -File .\tasks.ps1 dev` |
+| `Error: That port is already in use` | Otro programa usa el 8000. Usa otro puerto: `runserver 8001` |
+| `DisallowedHost` o error 400 al abrir la web | Añade el nombre o la IP con la que entras a `ALLOWED_HOSTS` en `.env` |
+| La web se ve sin estilos | Tu terminal tiene la variable `DJANGO_SETTINGS_MODULE` apuntando a producción. En local, bórrala o ponla a `config.settings.dev` |
+| Windows: `pip-audit` falla con «El nombre del archivo o la extensión es demasiado largo» | Reinstala tomli sin compilar: `.\.venv\Scripts\python -m pip install --force-reinstall --no-binary tomli tomli`, o activa las rutas largas de Windows |
+| Linux: Playwright dice que faltan librerías | `.venv/bin/python -m playwright install --with-deps chromium` |
+| Docker: `port is already allocated` | Para el `runserver` local u otro programa que use el puerto 8000 |
+| Quiero empezar de cero en local | Borra `db.sqlite3` y vuelve a ejecutar `migrate` y `createcachetable` |
 
 ## Variables de entorno
 
