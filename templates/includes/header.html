@@ -1,0 +1,19 @@
+{% with path=request.path %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="CryptaGuard, inicio">
+      {% include "includes/logo_mark.svg" %}<span class="brand__name">CryptaGuard</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+    <nav class="site-nav" id="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="/servicios/"{% if path == "/servicios/" %} aria-current="page"{% endif %}>Servicios</a></li>
+        <li><a href="/despachos/"{% if path == "/despachos/" %} aria-current="page"{% endif %}>Para despachos</a></li>
+        <li><a href="/quienes-somos/"{% if path == "/quienes-somos/" %} aria-current="page"{% endif %}>Quiénes somos</a></li>
+        <li><a href="/contacto/"{% if path == "/contacto/" %} aria-current="page"{% endif %}>Contacto</a></li>
+        <li><a class="btn btn--primary btn--small" href="/score/{% if attribution_query %}?{{ attribution_query }}{% endif %}">Hacer el Score</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+{% endwith %}

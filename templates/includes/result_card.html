@@ -1,0 +1,21 @@
+{% load cg %}
+{# Tarjeta de ejemplo de Inicio. Datos calculados por el motor (scoring.questions.EXAMPLE_ANSWERS). #}
+<figure class="result-card" aria-labelledby="ejemplo-titulo">
+  <div class="result-card__head">
+    <p class="result-card__who" id="ejemplo-titulo">Asesoría <span>25 personas</span></p>
+    <span class="tag">Ejemplo</span>
+  </div>
+  <div class="result-card__score">
+    {% include "includes/gauge.html" with value=example.risk_index level=example.level %}
+    <div>
+      <p class="result-card__label">Índice de riesgo</p>
+      <p class="level level--{{ example.level }}">{{ example.level|level_label }}</p>
+    </div>
+  </div>
+  <h3>Exposiciones principales</h3>
+  <ul class="exposure-mini">
+    {% for e in example.top_exposures %}
+    <li>{% icon e.area %}<span>{{ e.title }}</span></li>
+    {% endfor %}
+  </ul>
+</figure>

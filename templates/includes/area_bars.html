@@ -1,0 +1,13 @@
+{% load cg %}
+<ul class="area-bars">
+  {% for row in rows %}
+  <li class="area-bar">
+    <span class="area-bar__name">{{ row.name }}</span>
+    <svg class="area-bar__bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <rect class="area-bar__track" width="100" height="6" rx="1"/>
+      {% if row.value %}<rect class="area-bar__fill area-bar__fill--{{ row.level }}" width="{{ row.value }}" height="6" rx="1"/>{% endif %}
+    </svg>
+    <span class="area-bar__value"><span class="num">{{ row.value }}</span><span class="level level--{{ row.level }}">{{ row.level|level_label }}</span></span>
+  </li>
+  {% endfor %}
+</ul>

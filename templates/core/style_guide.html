@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load cg %}
+{% block title %}Guía de estilo (solo desarrollo){% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container grid">
+    <div class="span-7">
+      <h1>Titular de nivel 1 con Archivo en dos líneas</h1>
+      <p class="lead">Un diagnóstico de 15 minutos, en lenguaje de negocio, para pymes de 10 a 100 personas.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#">Hacer el Score gratuito</a>
+        <a class="btn btn--secondary" href="#">Reservar llamada de 20 min</a>
+      </div>
+      <h2>Titular de nivel 2</h2>
+      <h3>Titular de nivel 3</h3>
+      <p>Texto base en IBM Plex Sans. Hablamos de dinero, días de actividad y clientes, no de tecnología. <a href="#">Un enlace de ejemplo</a> y <em>una cursiva</em>. Precio: <span class="num">249 €</span>.</p>
+      <p>Niveles: <span class="level level--bajo">Bajo</span> <span class="level level--medio">Medio</span> <span class="level level--alto">Alto</span></p>
+      <p>Pendiente: <span class="todo">[TODO: dato]</span></p>
+      <div class="notice">{% icon "info" %}<p>Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.</p></div>
+    </div>
+    <div class="span-5">{% include "includes/result_card.html" %}</div>
+  </div>
+</section>
+<section class="section section--alt">
+  <div class="container">
+    <h2>Riesgo por área</h2>
+    {% include "includes/area_bars.html" %}
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2>Formulario</h2>
+    <form class="form" action="#" method="get" novalidate>
+      <div class="form__grid form__grid--2">
+        <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" type="text"></div>
+        <div class="field field--error"><label for="f-correo">Correo</label><input id="f-correo" type="email" aria-invalid="true" aria-describedby="f-correo-error"><p class="field-error" id="f-correo-error">Escribe un correo con el formato nombre@empresa.es.</p></div>
+        <div class="field field--full"><label for="f-sel">Nº de empleados</label><select id="f-sel"><option>10–24</option></select></div>
+        <div class="field field--full check"><input id="f-c" type="checkbox"><label for="f-c">Acepto recibir el resultado y que me contactéis sobre él.</label></div>
+      </div>
+      <p class="form__actions"><button class="btn btn--primary" type="button">Recibir mi resultado por correo</button></p>
+    </form>
+    <div class="form-success"><h3>Resultado enviado a tu correo</h3><p>Revisa tu bandeja de entrada en unos minutos.</p></div>
+  </div>
+</section>
+<section class="section section--navy">
+  <div class="container"><h2>¿Tienes una gestoría o asesoría?</h2><p><a class="btn btn--light" href="#">Ver el piloto para despachos</a></p></div>
+</section>
+{% endblock %}
