@@ -1,0 +1,13 @@
+{% autoescape off %}Nueva solicitud de piloto
+
+Despacho: {{ inquiry.firm_name }}
+Contacto: {{ inquiry.contact_name }}
+Correo: {{ inquiry.email }}
+Teléfono: {{ inquiry.phone|default:"-" }}
+Nº de clientes: {{ inquiry.get_num_clients_display }}
+{% if inquiry.message %}
+Mensaje:
+{{ inquiry.message }}
+{% endif %}
+Admin: {{ admin_url }}
+{% endautoescape %}

@@ -1,6 +1,7 @@
 import uuid
 
 from django.db import models
+from django.urls import reverse
 
 
 class ScoreSubmission(models.Model):
@@ -38,3 +39,6 @@ class ScoreSubmission(models.Model):
 
     def __str__(self):
         return f"Score {self.risk_index} ({self.get_level_display()}) {self.created_at:%d/%m/%Y}"
+
+    def get_absolute_url(self):
+        return reverse("score:result", args=[self.pk])

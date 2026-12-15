@@ -1,0 +1,7 @@
+{% load cg %}{# Campo de texto/selección con etiqueta, ayuda y error asociados. #}
+<div class="field{% if field.errors %} field--error{% endif %}{% if full %} field--full{% endif %}">
+  <label for="{{ field.auto_id }}">{{ field.label }}</label>
+  {% if field.help_text %}<p class="hint" id="{{ field.auto_id }}-ayuda">{{ field.help_text }}</p>{% endif %}
+  {% widget field %}
+  {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}-error">{{ field.errors|first }}</p>{% endif %}
+</div>

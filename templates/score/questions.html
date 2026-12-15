@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static cg %}
+{% block title %}Preguntas del Score | CryptaGuard{% endblock %}
+{% block description %}Cuestionario del Score de riesgo digital de CryptaGuard.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block scripts %}<script src="{% static 'js/score.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="section score">
+  <div class="container">
+    <div class="score__head">
+      <h1>Score de riesgo digital</h1>
+      {% if partner %}<p class="recommended">Te lo recomienda: <strong>{{ partner.name }}</strong></p>{% endif %}
+      <p class="muted">Responde según cómo funciona hoy tu empresa. Si no sabes una respuesta, marca «No lo sé»: también cuenta.</p>
+    </div>
+    {% include "includes/form_errors.html" %}
+    <form class="score-form" method="post" action="{% url 'score:submit' %}" data-score-form novalidate>
+      {% csrf_token %}
+      {% include "includes/antispam.html" %}
+      {{ form.p }}{{ form.utm_source }}{{ form.utm_medium }}{{ form.utm_campaign }}
+      <div class="score__progress" data-progress hidden>
+        <p class="score__progress-text" aria-live="polite" data-progress-text></p>
+        <div class="score__bar" aria-hidden="true"><div class="score__bar-fill" data-progress-fill></div></div>
+      </div>
+
+      <fieldset class="score-group" data-group>
+        <legend class="score-group__title">Tu empresa</legend>
+        {% for field in form %}{% if field.name == "sector" or field.name == "employees" %}
+          {% include "score/question.html" with field=field area_name="Tu empresa" %}
+        {% endif %}{% endfor %}
+      </fieldset>
+
+      {% for area, fields in form.areas %}
+      <fieldset class="score-group" data-group>
+        <legend class="score-group__title">{% icon area.id %}<span>{{ area.name }}</span></legend>
+        {% for field in fields %}
+          {% include "score/question.html" with field=field area_name=area.name %}
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+
+      <div class="score__nav" data-nav hidden>
+        <button type="button" class="btn btn--secondary" data-prev>Anterior</button>
+        <button type="button" class="btn btn--primary" data-next>Siguiente</button>
+      </div>
+      <div class="score__submit" data-submit>
+        <button type="submit" class="btn btn--primary">Ver mi resultado</button>
+        <p class="btn-note">Al enviar no se guarda ningún dato personal: solo tus respuestas.</p>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

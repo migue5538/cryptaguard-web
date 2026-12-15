@@ -1,14 +1,78 @@
 from django.conf import settings
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_http_methods
 
+from apps.leads import consents
+from apps.leads.antispam import is_spam, make_token
+from apps.leads.forms import ContactForm, PartnerInquiryForm
+from apps.leads.models import Lead
+from apps.leads.ratelimit import is_limited
+from apps.leads.services import create_inquiry, create_lead
 from scoring.questions import get_questionnaire
 
 from .examples import area_rows, example_result
 
 
 def home(request):
-    return render(request, "core/home.html", {"example": example_result()})
+    return render(
+        request,
+        "core/home.html",
+        {"example": example_result(), "areas": get_questionnaire().areas},
+    )
+
+
+def page(template):
+    def view(request):
+        return render(request, template)
+
+    return view
+
+
+def _form_view(request, form_class, template, on_valid, done_anchor):
+    done_url = request.path + "?enviado=1#" + done_anchor
+    if request.method == "POST":
+        if is_limited(request, "form"):
+            return render(request, "429.html", status=429)
+        if is_spam(request.POST):
+            return redirect(done_url)
+        form = form_class(request.POST)
+        if form.is_valid():
+            on_valid(form.cleaned_data)
+            response = redirect(done_url)
+            response.status_code = 303
+            return response
+        status = 400
+    else:
+        form = form_class(initial={"ts": make_token()})
+        status = 200
+    context = {"form": form, "sent": request.GET.get("enviado") == "1"}
+    return render(request, template, context, status=status)
+
+
+@require_http_methods(["GET", "POST"])
+def contact(request):
+    def on_valid(data):
+        create_lead(
+            request,
+            data,
+            source=Lead.Source.CONTACTO,
+            partner=request.attribution.partner,
+            contact_text=consents.CONTACT_REQUEST,
+        )
+
+    return _form_view(request, ContactForm, "core/contact.html", on_valid, "formulario")
+
+
+@require_http_methods(["GET", "POST"])
+def partners(request):
+    return _form_view(
+        request,
+        PartnerInquiryForm,
+        "core/partners.html",
+        lambda data: create_inquiry(request, data),
+        "solicitar",
+    )
 
 
 def style_guide(request):

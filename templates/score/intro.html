@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load cg %}
+{% block title %}Score de riesgo digital gratuito | CryptaGuard{% endblock %}
+{% block description %}Responde 20 preguntas en unos 15 minutos y descubre el riesgo digital de tu empresa y las 3 exposiciones que conviene corregir primero.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container grid">
+    <div class="span-7">
+      <h1>Score de riesgo digital</h1>
+      {% if partner %}<p class="recommended">Te lo recomienda: <strong>{{ partner.name }}</strong></p>{% endif %}
+      <p class="lead">Son 20 preguntas sobre cómo trabaja tu empresa, sin tecnicismos. Te lleva unos 15 minutos y no necesitas registrarte. Al terminar ves tu índice de riesgo y las 3 exposiciones que conviene corregir primero.</p>
+      <p><a class="btn btn--primary" href="{% url 'score:questions' %}{% if attribution_query %}?{{ attribution_query }}{% endif %}">Empezar el Score</a></p>
+      <div class="notice">{% icon "info" %}<p>El resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.</p></div>
+    </div>
+    <aside class="span-4 start-8 score-facts" aria-label="Qué revisa el Score">
+      <h2>Qué revisa</h2>
+      <ul class="area-list">
+        {% for area in areas %}<li>{% icon area.id %}<span>{{ area.name }}</span></li>{% endfor %}
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

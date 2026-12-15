@@ -22,10 +22,16 @@ class AttributionMiddleware:
 
 
 class SecurityHeadersMiddleware:
+    """Permissions-Policy en todas las respuestas. En el admin de Django (que usa algunos
+    estilos en línea) se permite 'unsafe-inline' solo en style-src; la web pública no."""
+
     def __init__(self, get_response):
         self.get_response = get_response
+        self.admin_prefix = "/" + settings.ADMIN_URL.lstrip("/")
 
     def __call__(self, request):
         response = self.get_response(request)
         response.setdefault("Permissions-Policy", settings.PERMISSIONS_POLICY)
+        if request.path.startswith(self.admin_prefix):
+            response._csp_update = {"style-src": ["'unsafe-inline'"]}
         return response

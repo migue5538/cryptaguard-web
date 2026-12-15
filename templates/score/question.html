@@ -1,0 +1,11 @@
+<fieldset class="question{% if field.errors %} question--error{% endif %}" data-question data-area="{{ area_name }}" id="pregunta-{{ field.name }}"{% if field.errors %} aria-describedby="{{ field.auto_id }}-error"{% endif %}>
+  <legend class="question__text">{{ field.label }}</legend>
+  {% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}-error">{{ field.errors|first }}</p>{% endif %}
+  <div class="options">
+    {% for radio in field %}
+    <label class="option" for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+    {% endfor %}
+  </div>
+  <p class="field-error question__missing" data-missing hidden>Elige una respuesta para continuar. Si no lo sabes, marca «No lo sé».</p>
+</fieldset>

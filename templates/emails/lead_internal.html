@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Nuevo lead</title></head>
+<body style="font-family:Arial,Helvetica,sans-serif;color:#1A2733;font-size:15px;line-height:1.5;">
+<h1 style="font-size:18px;color:#0D2B45;">Nuevo lead ({{ lead.get_source_display }})</h1>
+<table cellpadding="4" cellspacing="0">
+<tr><td><strong>Empresa</strong></td><td>{{ lead.company }}</td></tr>
+<tr><td><strong>Nombre</strong></td><td>{{ lead.name }}</td></tr>
+<tr><td><strong>Correo</strong></td><td>{{ lead.email }}</td></tr>
+<tr><td><strong>Teléfono</strong></td><td>{{ lead.phone|default:"-" }}</td></tr>
+<tr><td><strong>Despacho</strong></td><td>{{ lead.partner|default:"(sin despacho)" }}</td></tr>
+{% if score %}<tr><td><strong>Score</strong></td><td>{{ score.risk_index }} ({{ score.get_level_display }}) · <a href="{{ result_url }}">ver resultado</a></td></tr>{% endif %}
+</table>
+{% if lead.message %}<p><strong>Mensaje:</strong><br>{{ lead.message|linebreaksbr }}</p>{% endif %}
+<p><a href="{{ admin_url }}">Abrir en el admin</a></p>
+</body></html>

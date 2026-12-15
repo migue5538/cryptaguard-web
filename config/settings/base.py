@@ -122,9 +122,11 @@ CONTENT_SECURITY_POLICY = {
     }
 }
 
+# interest-cohort (FLoC) y browsing-topics no se incluyen: Chrome ya no los reconoce y los
+# registra como error en la consola. Ver docs/decisiones.md.
 PERMISSIONS_POLICY = (
     "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), "
-    "microphone=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"
+    "microphone=(), payment=(), usb=(), display-capture=(), fullscreen=(self)"
 )
 
 # --- Correo ---

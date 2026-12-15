@@ -1,0 +1,19 @@
+{% autoescape off %}Nuevo lead ({{ lead.get_source_display }})
+
+Empresa: {{ lead.company }}
+Nombre: {{ lead.name }}
+Correo: {{ lead.email }}
+Teléfono: {{ lead.phone|default:"-" }}
+Empleados: {{ lead.get_employees_display|default:"-" }}
+Sector: {{ lead.get_sector_display|default:"-" }}
+Despacho: {{ lead.partner|default:"(sin despacho)" }}
+{% if score %}Score: {{ score.risk_index }} ({{ score.get_level_display }})
+Resultado: {{ result_url }}
+{% endif %}{% if lead.message %}
+Mensaje:
+{{ lead.message }}
+{% endif %}
+Comunicaciones comerciales: {% for c in lead.consents.all %}{% if c.purpose == "comunicaciones_comerciales" %}{{ c.granted|yesno:"sí,no" }}{% endif %}{% endfor %}
+
+Admin: {{ admin_url }}
+{% endautoescape %}

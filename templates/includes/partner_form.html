@@ -1,0 +1,16 @@
+{% include "includes/form_errors.html" %}
+<form class="form" method="post" action="{% url 'core:partners' %}#solicitar" novalidate>
+  {% csrf_token %}
+  {% include "includes/antispam.html" %}
+  <div class="form__grid form__grid--2">
+    {% include "includes/field.html" with field=form.firm_name %}
+    {% include "includes/field.html" with field=form.contact_name %}
+    {% include "includes/field.html" with field=form.email %}
+    {% include "includes/field.html" with field=form.phone %}
+    {% include "includes/field.html" with field=form.num_clients full=True %}
+    {% include "includes/field.html" with field=form.message full=True %}
+    {% include "includes/check.html" with field=form.consent_contact %}
+  </div>
+  <p class="form__actions"><button class="btn btn--primary" type="submit">Solicitar el piloto</button></p>
+  <p class="small muted">Más información en la <a href="{% url 'core:privacy' %}">política de privacidad</a>.</p>
+</form>

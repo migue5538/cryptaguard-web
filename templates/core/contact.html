@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section" id="formulario"><div class="container"><h1>Contacto</h1>
+{% if sent %}<div class="form-success" role="status"><h2>Mensaje enviado</h2><p>Te responderemos en cuanto podamos.</p></div>{% else %}{% include "includes/contact_form.html" %}{% endif %}
+</div></section>
+{% endblock %}

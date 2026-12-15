@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section" id="solicitar"><div class="container"><h1>Para despachos</h1>
+{% if sent %}<div class="form-success" role="status"><h2>Solicitud de piloto recibida</h2><p>Te escribiremos para proponerte una reunión.</p></div>{% else %}{% include "includes/partner_form.html" %}{% endif %}
+</div></section>
+{% endblock %}

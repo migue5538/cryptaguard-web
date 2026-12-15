@@ -54,3 +54,21 @@ def area_level(value):
     from scoring.engine import level_for
 
     return level_for(int(value))
+
+
+@register.simple_tag
+def widget(field, **extra):
+    """Renderiza el widget con aria-describedby (ayuda y error) y aria-invalid."""
+    described = []
+    if field.help_text:
+        described.append(f"{field.auto_id}-ayuda")
+    if field.errors:
+        described.append(f"{field.auto_id}-error")
+    attrs = dict(extra)
+    if described:
+        attrs["aria-describedby"] = " ".join(described)
+    if field.errors:
+        attrs["aria-invalid"] = "true"
+    if field.field.required and not field.is_hidden:
+        attrs["required"] = True
+    return field.as_widget(attrs=attrs)

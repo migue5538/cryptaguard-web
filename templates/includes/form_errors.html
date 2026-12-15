@@ -1,0 +1,5 @@
+{% if form.errors %}
+<div class="form-alert" role="alert" id="errores" tabindex="-1">
+  <p><strong>{% if form.errors|length == 1 %}Falta 1 dato{% else %}Faltan o hay que revisar {{ form.errors|length }} datos{% endif %}.</strong> Corrígelos abajo y vuelve a enviar.</p>
+</div>
+{% endif %}

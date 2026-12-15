@@ -1,0 +1,26 @@
+{% autoescape off %}Hola, {{ lead.name }}:
+
+Este es el resultado del Score de riesgo digital de {{ lead.company }}.
+
+Índice de riesgo: {{ score.risk_index }} sobre 100
+Nivel: {{ score.get_level_display }}
+
+Tus exposiciones principales:
+{% for e in score.top_exposures %}
+{{ forloop.counter }}. {{ e.title }}
+   Qué hacer: {{ e.action }}
+{% empty %}
+No vemos puntos débiles destacables en tus respuestas.
+{% endfor %}
+Puedes volver a ver tu resultado aquí:
+{{ result_url }}
+{% if calendly_url %}
+Si quieres revisarlo con nosotros, reserva una llamada de 20 minutos:
+{{ calendly_url }}
+{% endif %}
+Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.
+
+Un saludo,
+El equipo de CryptaGuard
+{{ site_url }}
+{% endautoescape %}

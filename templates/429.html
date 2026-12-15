@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Demasiados envíos | CryptaGuard{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Has enviado demasiadas veces en poco tiempo</h1>
+    <p class="lead">Por seguridad limitamos los envíos desde una misma conexión. Espera unos minutos y vuelve a intentarlo.</p>
+    <p><a href="/">Volver al inicio</a></p>
+  </div>
+</section>
+{% endblock %}

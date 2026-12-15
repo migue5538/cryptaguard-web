@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> › Métricas</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <div class="module">
+    <table>
+      <caption>Resumen</caption>
+      <tr><th scope="row">Scores completados</th><td>{{ total_scores }}</td></tr>
+      <tr><th scope="row">Scores por el canal de despachos</th><td>{{ partner_scores }} <small>(objetivo: ≥ 15)</small></td></tr>
+      <tr><th scope="row">Conversión de Score a lead</th><td>{{ conversion }}</td></tr>
+      <tr><th scope="row">Snapshots cobrados</th><td>{{ snapshots }} <small>(objetivo: 10; mínimo 5)</small></td></tr>
+    </table>
+  </div>
+  <div class="module">
+    <table>
+      <caption>Por despacho</caption>
+      <thead><tr><th>Despacho</th><th>Estado</th><th>Scores</th><th>Leads</th><th>Score → lead</th><th>Snapshots</th></tr></thead>
+      <tbody>
+      {% for p in partners %}<tr><td>{{ p.name }}</td><td>{{ p.status }}</td><td>{{ p.scores }}</td><td>{{ p.leads }}</td><td>{{ p.conversion }}</td><td>{{ p.snapshots }}</td></tr>{% endfor %}
+      <tr><td><em>Sin despacho (directo)</em></td><td>-</td><td>{{ direct.scores }}</td><td>-</td><td>{{ direct.conversion }}</td><td>-</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="module">
+    <table>
+      <caption>Scores por semana (últimas 12)</caption>
+      <thead><tr><th>Semana del</th><th>Total</th><th>Por despachos</th></tr></thead>
+      <tbody>{% for w in by_week %}<tr><td>{{ w.week|date:"d/m/Y" }}</td><td>{{ w.total }}</td><td>{{ w.partner }}</td></tr>{% empty %}<tr><td colspan="3">Todavía no hay Scores.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <div class="module">
+    <table>
+      <caption>Scores por nivel</caption>
+      <tbody>{% for label, n in levels %}<tr><th scope="row">{{ label }}</th><td>{{ n }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <div class="module">
+    <table>
+      <caption>Leads por estado</caption>
+      <tbody>{% for label, n in statuses %}<tr><th scope="row">{{ label }}</th><td>{{ n }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

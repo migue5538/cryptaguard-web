@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Nueva solicitud de piloto</title></head>
+<body style="font-family:Arial,Helvetica,sans-serif;color:#1A2733;font-size:15px;line-height:1.5;">
+<h1 style="font-size:18px;color:#0D2B45;">Nueva solicitud de piloto</h1>
+<table cellpadding="4" cellspacing="0">
+<tr><td><strong>Despacho</strong></td><td>{{ inquiry.firm_name }}</td></tr>
+<tr><td><strong>Contacto</strong></td><td>{{ inquiry.contact_name }}</td></tr>
+<tr><td><strong>Correo</strong></td><td>{{ inquiry.email }}</td></tr>
+<tr><td><strong>Teléfono</strong></td><td>{{ inquiry.phone|default:"-" }}</td></tr>
+<tr><td><strong>Nº de clientes</strong></td><td>{{ inquiry.get_num_clients_display }}</td></tr>
+</table>
+{% if inquiry.message %}<p><strong>Mensaje:</strong><br>{{ inquiry.message|linebreaksbr }}</p>{% endif %}
+<p><a href="{{ admin_url }}">Abrir en el admin</a></p>
+</body></html>

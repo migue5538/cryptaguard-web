@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static cg %}
+{% block title %}Tu resultado del Score | CryptaGuard{% endblock %}
+{% block description %}Resultado orientativo del Score de riesgo digital.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block print_css %}<link rel="stylesheet" href="{% static 'css/print.css' %}" media="print">{% endblock %}
+{% block scripts %}<script src="{% static 'js/result.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="section result-hero animate">
+  <div class="container">
+    <h1>Tu resultado</h1>
+    <div class="result-summary">
+      <div class="result-summary__gauge">
+        {% include "includes/gauge.html" with value=submission.risk_index level=submission.level %}
+        <p class="result-summary__level">Índice de riesgo {{ submission.risk_index }} sobre 100. Nivel: <span class="level level--{{ submission.level }}">{{ submission.level|level_label }}</span></p>
+      </div>
+      <div class="result-summary__text">
+        <p class="result-summary__message">{{ level_message }}</p>
+        <div class="btn-row">
+          {% if calendly_url %}
+          <a class="btn btn--primary" href="{{ calendly_url }}" target="_blank" rel="noopener">Reservar llamada de 20 min<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+          {% else %}
+          <a class="btn btn--primary" href="{% url 'core:contact' %}">Reservar llamada de 20 min</a>{% if SHOW_LEGAL_DRAFT_NOTICE %} <span class="todo">[TODO: CALENDLY_URL]</span>{% endif %}
+          {% endif %}
+          <a href="{% url 'core:services' %}#snapshot">Ver qué incluye el Snapshot</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Tus {% if exposures|length == 3 %}3 exposiciones principales{% else %}exposiciones principales{% endif %}</h2>
+    {% if exposures %}
+    <ol class="exposures">
+      {% for e in exposures %}
+      <li class="exposure">
+        <div class="exposure__head">
+          <h3>{{ e.title }}</h3>
+          <p class="exposure__area">{% icon e.area %}<span>{{ e.area_name }}</span></p>
+        </div>
+        <p><strong>Por qué importa.</strong> {{ e.why }}</p>
+        <p><strong>Qué hacer.</strong> {{ e.action }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {% if exposures|length < 3 %}
+    <p class="good-state">{% if exposures %}No vemos más puntos débiles destacables en tus respuestas.{% else %}No vemos puntos débiles destacables en tus respuestas.{% endif %} Mantén lo que ya haces bien y repite el Score dentro de un año.</p>
+    {% endif %}
+    <div class="notice result-notice">{% icon "info" %}<p>Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.</p></div>
+    <p class="result-print"><button type="button" class="btn btn--secondary btn--small" data-print hidden>Imprimir resultado</button></p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>Riesgo por área</h2>
+    <p class="muted">De 0 (sin riesgo apreciable) a 100 (máxima exposición), según tus respuestas.</p>
+    <div class="animate">{% include "includes/area_bars.html" %}</div>
+  </div>
+</section>
+
+<section class="section section--alt lead-section" id="recibir">
+  <div class="container grid">
+    <div class="span-5">
+      <h2>Recibe tu resultado por correo y una propuesta de llamada</h2>
+      <p class="muted">Te enviamos este resultado y te proponemos una llamada de 20 minutos para revisarlo. Sin compromiso.</p>
+    </div>
+    <div class="span-7">
+      {% if sent %}
+      <div class="form-success" role="status" tabindex="-1" id="confirmacion">
+        <h3>Resultado enviado a tu correo</h3>
+        <p>Si no lo ves en unos minutos, revisa la carpeta de correo no deseado. Te escribiremos para proponerte la llamada.</p>
+      </div>
+      {% else %}
+      {% with form=lead_form %}
+      {% include "includes/form_errors.html" %}
+      <form class="form" method="post" action="{% url 'score:lead' submission.pk %}#recibir" novalidate>
+        {% csrf_token %}
+        {% include "includes/antispam.html" %}
+        <div class="form__grid form__grid--2">
+          {% include "includes/field.html" with field=form.name %}
+          {% include "includes/field.html" with field=form.company %}
+          {% include "includes/field.html" with field=form.email %}
+          {% include "includes/field.html" with field=form.phone %}
+          {% include "includes/check.html" with field=form.consent_contact %}
+          {% include "includes/check.html" with field=form.consent_marketing %}
+        </div>
+        <p class="form__actions"><button class="btn btn--primary" type="submit">Recibir mi resultado por correo</button></p>
+        <p class="small muted">Más información en la <a href="{% url 'core:privacy' %}">política de privacidad</a>.</p>
+      </form>
+      {% endwith %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

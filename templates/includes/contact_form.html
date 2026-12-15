@@ -1,0 +1,19 @@
+{% include "includes/form_errors.html" %}
+<form class="form" method="post" action="{% url 'core:contact' %}#formulario" novalidate>
+  {% csrf_token %}
+  {% include "includes/antispam.html" %}
+  {% if attribution.partner %}<input type="hidden" name="p" value="{{ attribution.partner.code }}">{% endif %}
+  <div class="form__grid form__grid--2">
+    {% include "includes/field.html" with field=form.name %}
+    {% include "includes/field.html" with field=form.company %}
+    {% include "includes/field.html" with field=form.email %}
+    {% include "includes/field.html" with field=form.phone %}
+    {% include "includes/field.html" with field=form.employees %}
+    {% include "includes/field.html" with field=form.sector %}
+    {% include "includes/field.html" with field=form.message full=True %}
+    {% include "includes/check.html" with field=form.consent_contact %}
+    {% include "includes/check.html" with field=form.consent_marketing %}
+  </div>
+  <p class="form__actions"><button class="btn btn--primary" type="submit">Enviar mensaje</button></p>
+  <p class="small muted">Más información en la <a href="{% url 'core:privacy' %}">política de privacidad</a>.</p>
+</form>

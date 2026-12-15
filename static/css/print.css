@@ -1,0 +1,37 @@
+/* Impresión del resultado del Score */
+@page {
+  margin: 16mm;
+}
+.site-header,
+.site-footer,
+.skip-link,
+.lead-section,
+.btn-row,
+.result-print {
+  display: none !important;
+}
+body {
+  font-size: 11pt;
+  color: #000;
+}
+.section {
+  padding-block: 0 8mm !important;
+  background: none !important;
+}
+.result-summary {
+  grid-template-columns: 6cm 1fr !important;
+}
+.exposure,
+.area-bar {
+  break-inside: avoid;
+}
+.result-hero::after {
+  content: "Resultado orientativo del Score de CryptaGuard. No es una auditoría.";
+  display: block;
+  margin-top: 4mm;
+  font-size: 9pt;
+}
+.animate .gauge__value,
+.animate .area-bar__fill {
+  animation: none !important;
+}

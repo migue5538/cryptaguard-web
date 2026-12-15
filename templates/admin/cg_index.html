@@ -1,0 +1,9 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="module">
+  <table><caption>Seguimiento</caption>
+    <tr><th scope="row"><a href="{% url 'cg_metrics' %}">Métricas de la campaña</a></th><td>Scores, conversión y Snapshots por despacho</td></tr>
+  </table>
+</div>
+{{ block.super }}
+{% endblock %}
