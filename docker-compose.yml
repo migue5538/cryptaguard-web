@@ -1,0 +1,38 @@
+# Desarrollo: web + PostgreSQL 16. `docker compose up` y abre http://localhost:8000
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cryptaguard
+      POSTGRES_USER: cryptaguard
+      POSTGRES_PASSWORD: cryptaguard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cryptaguard"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py createcachetable &&
+             python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DATABASE_URL: postgres://cryptaguard:cryptaguard@db:5432/cryptaguard
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    user: root
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

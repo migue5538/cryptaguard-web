@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+tools/
+tests/e2e/.tmp/
