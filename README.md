@@ -1,6 +1,6 @@
-# CryptaGuard: web y Score de riesgo digital
+# KryptaGuard: web y Score de riesgo digital
 
-Web corporativa de CryptaGuard con un **Score de riesgo gratuito**: 20 preguntas que dan a una pyme un índice de 0 a 100 y sus 3 exposiciones principales. Sirve a la campaña de 90 días con gestorías y asesorías: cada despacho tiene su enlace (`/score/?p=codigo`), y cada Score y cada lead quedan atribuidos al despacho que lo recomendó.
+Web corporativa de KryptaGuard con un **Score de riesgo gratuito**: 20 preguntas que dan a una pyme un índice de 0 a 100 y sus 3 exposiciones principales. Sirve a la campaña de 90 días con gestorías y asesorías: cada despacho tiene su enlace (`/score/?p=codigo`), y cada Score y cada lead quedan atribuidos al despacho que lo recomendó.
 
 Stack: Django 5.2 LTS, PostgreSQL 16 (SQLite en local por ahora), CSS propio, JavaScript sin frameworks y con mejora progresiva (todo funciona sin JS), WhiteNoise y Gunicorn. Sin CDN ni peticiones a terceros.
 

@@ -21,6 +21,6 @@ Si quieres revisarlo con nosotros, reserva una llamada de 20 minutos:
 Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.
 
 Un saludo,
-El equipo de CryptaGuard
+El equipo de KryptaGuard
 {{ site_url }}
 {% endautoescape %}

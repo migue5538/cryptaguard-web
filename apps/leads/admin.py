@@ -9,8 +9,8 @@ from django.utils.html import format_html
 
 from .models import Consent, Lead, Partner, PartnerInquiry
 
-admin.site.site_header = "CryptaGuard: gestión"
-admin.site.site_title = "CryptaGuard"
+admin.site.site_header = "KryptaGuard: gestión"
+admin.site.site_title = "KryptaGuard"
 admin.site.index_title = "Leads, despachos y Scores"
 admin.site.index_template = "admin/cg_index.html"
 
