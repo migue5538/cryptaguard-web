@@ -30,7 +30,7 @@ body {{ width: 1200px; height: 630px; background: #0D2B45; color: #fff; padding:
 h1 {{ font: 650 64px/1.1 Archivo; letter-spacing: -0.01em; max-width: 960px; }}
 p {{ font-size: 28px; color: #C9D6E2; }}
 </style></head><body>
-<div class="brand">{MARK.format(w=72, c="#fff", n="#5FD3CC")}CryptaGuard</div>
+<div class="brand">{MARK.format(w=72, c="#fff", n="#5FD3CC")}KryptaGuard</div>
 <h1>Mide el riesgo digital de tu empresa en 15 minutos</h1>
 <p>20 preguntas y las 3 cosas que conviene corregir primero. Gratis.</p>
 </body></html>"""

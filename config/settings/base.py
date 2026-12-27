@@ -174,4 +174,4 @@ LOGGING = {
 
 # Segundo factor (TOTP) obligatorio en el admin. En producción no se puede desactivar.
 ADMIN_REQUIRE_2FA = env.bool("ADMIN_REQUIRE_2FA", default=True)
-OTP_TOTP_ISSUER = "CryptaGuard"
+OTP_TOTP_ISSUER = "KryptaGuard"

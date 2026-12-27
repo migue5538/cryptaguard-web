@@ -64,7 +64,7 @@ PROD_ENV = {
     "ADMIN_URL": "gestion-interna/",
     "ALLOWED_HOSTS": "cryptaguard.example",
     "SITE_URL": "https://cryptaguard.example",
-    "DEFAULT_FROM_EMAIL": "CryptaGuard <hola@cryptaguard.example>",
+    "DEFAULT_FROM_EMAIL": "KryptaGuard <hola@cryptaguard.example>",
     "NOTIFY_EMAIL": "equipo@cryptaguard.example",
     "SECURITY_CONTACT": "mailto:seguridad@cryptaguard.example",
 }

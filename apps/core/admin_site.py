@@ -12,7 +12,7 @@ from django.urls import reverse
 from django_otp.admin import OTPAdminSite
 
 
-class CryptaGuardAdminSite(OTPAdminSite):
+class KryptaGuardAdminSite(OTPAdminSite):
     def has_permission(self, request):
         if settings.ADMIN_REQUIRE_2FA:
             return super().has_permission(request)

@@ -47,7 +47,7 @@ def organization():
     return {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "CryptaGuard",
+        "name": "KryptaGuard",
         "url": settings.SITE_URL + "/",
         "logo": settings.SITE_URL + static("img/apple-touch-icon.png"),
         "description": "Gestión de ciberriesgo para pymes: medimos el riesgo digital en "
@@ -57,7 +57,7 @@ def organization():
 
 
 def services_ld():
-    provider = {"@type": "Organization", "name": "CryptaGuard", "url": settings.SITE_URL + "/"}
+    provider = {"@type": "Organization", "name": "KryptaGuard", "url": settings.SITE_URL + "/"}
     return [
         {
             "@context": "https://schema.org",

@@ -14,7 +14,7 @@ STORAGES = {
 ADMIN_URL = "gestion/"
 CALENDLY_URL = "https://calendly.com/ejemplo/20min"
 NOTIFY_EMAIL = "equipo@example.com"
-DEFAULT_FROM_EMAIL = "CryptaGuard <hola@example.com>"
+DEFAULT_FROM_EMAIL = "KryptaGuard <hola@example.com>"
 SITE_URL = "http://testserver"
 FORM_MIN_SECONDS = 0
 

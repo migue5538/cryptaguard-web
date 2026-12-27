@@ -61,7 +61,7 @@ def send_lead_notifications(lead):
     }
     if score:
         _safe_send(
-            "Tu resultado del Score de CryptaGuard",
+            "Tu resultado del Score de KryptaGuard",
             "lead_result",
             context,
             to=[lead.email],

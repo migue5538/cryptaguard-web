@@ -98,7 +98,7 @@ def test_correos_enviados(client, result_url):
     post_lead(client, result_url)
     assert len(mail.outbox) == 2
     user, internal = mail.outbox
-    assert user.subject == "Tu resultado del Score de CryptaGuard"
+    assert user.subject == "Tu resultado del Score de KryptaGuard"
     assert user.to == ["ana.garcia@ejemplo.es"]
     assert "Cambios de cuenta sin verificar" in user.body
     assert result_url in user.body
