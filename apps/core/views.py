@@ -12,7 +12,7 @@ from apps.leads.services import create_inquiry, create_lead
 from scoring.questions import get_questionnaire
 
 from . import content
-from .examples import area_rows, example_result
+from .examples import area_rows, example_result, sample_question
 
 
 def home(request):
@@ -21,6 +21,7 @@ def home(request):
         "core/home.html",
         {
             "example": example_result(),
+            "sample": sample_question(),
             "areas": get_questionnaire().areas,
             "organization": content.organization(),
         },

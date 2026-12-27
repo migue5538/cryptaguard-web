@@ -31,7 +31,3 @@ body {
   margin-top: 4mm;
   font-size: 9pt;
 }
-.animate .gauge__value,
-.animate .area-bar__fill {
-  animation: none !important;
-}

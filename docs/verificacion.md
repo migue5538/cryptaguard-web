@@ -40,3 +40,7 @@ Revisé las capturas una por una. Corregí:
 - el `[TODO: CALENDLY_URL]` partido junto al botón;
 - el doble espacio entre dos secciones grises seguidas;
 - las tablas desplazables, que ahora se pueden enfocar con el teclado (lo detectó axe).
+
+## Limpieza de patrones de plantilla (27/12/2026)
+
+Repetidas las pruebas unitarias, de integración y de extremo a extremo (axe, recorridos con y sin JS, capturas a 1.440 y 390 px): 117 y 7 en verde. Lighthouse no se ha repetido, así que la tabla de arriba es anterior a estos cambios.

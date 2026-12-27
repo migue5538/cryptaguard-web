@@ -63,11 +63,7 @@ def test_recorrido_con_js(live_server, new_page):
     page.wait_for_load_state("networkidle")
 
     assert page.locator("h1").count() == 1
-    # La animación del índice termina en el valor real.
-    page.wait_for_function(
-        "() => { const el = document.querySelector('[data-count-to]');"
-        " return el.textContent.trim() === el.dataset.countTo; }"
-    )
+    assert page.locator("[data-index]").inner_text().strip().isdigit()
     assert no_horizontal_overflow(page)
     fill_lead(page)
     assert page.locator("#confirmacion").is_visible()

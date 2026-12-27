@@ -43,7 +43,18 @@ Están marcadas con **⚑** las que cambian o concretan el brief y conviene que 
 28. **⚑ Roles de los socios** en Quiénes somos: «Producto y contenidos» (Antonio), «Clientes y ventas» (Miguel A.) y «Alianzas con despachos» (Jesús). Los deduje del reparto de tareas del plan de campaña; apellidos y bios quedan en `[TODO]`.
 29. **⚑ Aviso «Texto pendiente de revisión legal»** visible por defecto también en producción, hasta poner `SHOW_LEGAL_DRAFT_NOTICE=False`. Con ese mismo interruptor se ve `[TODO: CALENDLY_URL]` junto al botón de llamada si falta Calendly.
 30. **Calendly** se abre en pestaña nueva con `utm_source=web` (o `score`, con el nivel en `utm_content`) para saber de dónde viene cada reserva. Sin `CALENDLY_URL`, el botón lleva a Contacto.
-31. **Movimiento**: solo en el resultado (el índice cuenta hasta su valor y las barras crecen una vez), y nada con `prefers-reduced-motion`.
+31. **Sin animaciones.** El índice y las barras del resultado se muestran directamente en su valor. Solo quedan las transiciones de los botones y de la barra de progreso del Score.
 32. **Tablas en móvil**: privacidad, cookies y la comparativa de servicios se leen fila a fila, con la etiqueta de cada dato, en lugar de obligar a desplazarse en horizontal.
 33. **Imagen OG e icono** generados con Playwright desde HTML con las fuentes propias (`scripts/build_brand_assets.py`). El logotipo es provisional y el pie lo dice.
 34. **Capturas**: `docs/screenshots/` guarda solo las finales; las intermedias de cada fase están en el historial de git.
+
+## Limpieza de patrones de plantilla
+
+Revisión de la web con el catálogo de https://antiwebslop.com/patrones-de-slop. El catálogo solo da nombre y ejemplo de cada patrón; las soluciones son nuestras.
+
+35. **Portada.** En lugar de tres pasos numerados se enseña una pregunta real (D1), cuánto riesgo suma cada respuesta y lo que sale en el resultado. Todo se lee del cuestionario vigente (`apps/core/examples.py`), y un test comprueba que coincide con la empresa de ejemplo. Se quitan la banda azul de despachos y el cierre que repetía el botón.
+36. **Componentes retirados:** borde de color a un lado en los avisos, sombra de la tarjeta de ejemplo, círculos con iniciales en el equipo, números en círculo, listas de tildes e iconos de línea. La etiqueta de plantilla `icon` ya no existe.
+37. **Estructura.** Cada sección usa la forma que pide su contenido (tabla, lista, texto), con titulares de sección más pequeños para que destaque el de la página. Las preguntas frecuentes están abiertas, y el pie queda en una línea de enlaces porque el menú ya está en la cabecera, que es fija.
+38. **⚑ «Hacer el Score» en la cabecera es un enlace, no un botón**, para que cada página tenga una sola acción principal. Si en la campaña baja el número de Scores empezados, es lo primero que conviene probar a revertir.
+39. **Textos.** Fuera las frases «No es X: es Y», los «sin compromiso» y los titulares de cinco líneas. No se ha añadido ningún dato nuevo.
+40. **Lo que se mantiene a propósito:** la paleta y las tipografías del brief, los pasos numerados donde el orden importa (piloto e incidente) y el medidor del resultado, que representa un dato real.

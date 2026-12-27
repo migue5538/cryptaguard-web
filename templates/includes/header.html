@@ -11,7 +11,7 @@
         <li><a href="/despachos/"{% if path == "/despachos/" %} aria-current="page"{% endif %}>Para despachos</a></li>
         <li><a href="/quienes-somos/"{% if path == "/quienes-somos/" %} aria-current="page"{% endif %}>Quiénes somos</a></li>
         <li><a href="/contacto/"{% if path == "/contacto/" %} aria-current="page"{% endif %}>Contacto</a></li>
-        <li><a class="btn btn--primary btn--small" href="/score/{% if attribution_query %}?{{ attribution_query }}{% endif %}">Hacer el Score</a></li>
+        <li><a class="site-nav__score" href="/score/{% if attribution_query %}?{{ attribution_query }}{% endif %}">Hacer el Score</a></li>
       </ul>
     </nav>
   </div>

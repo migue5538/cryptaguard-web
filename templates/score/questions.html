@@ -31,7 +31,7 @@
 
       {% for area, fields in form.areas %}
       <fieldset class="score-group" data-group>
-        <legend class="score-group__title">{% icon area.id %}<span>{{ area.name }}</span></legend>
+        <legend class="score-group__title">{{ area.name }}</legend>
         {% for field in fields %}
           {% include "score/question.html" with field=field area_name=area.name %}
         {% endfor %}

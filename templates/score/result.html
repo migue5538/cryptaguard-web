@@ -6,7 +6,7 @@
 {% block print_css %}<link rel="stylesheet" href="{% static 'css/print.css' %}" media="print">{% endblock %}
 {% block scripts %}<script src="{% static 'js/result.js' %}" defer></script>{% endblock %}
 {% block content %}
-<section class="section result-hero animate">
+<section class="section result-hero">
   <div class="container">
     <h1>Tu resultado</h1>
     <div class="result-summary">
@@ -38,7 +38,7 @@
       <li class="exposure">
         <div class="exposure__head">
           <h3>{{ e.title }}</h3>
-          <p class="exposure__area">{% icon e.area %}<span>{{ e.area_name }}</span></p>
+          <p class="exposure__area">{{ e.area_name }}</p>
         </div>
         <p><strong>Por qué importa.</strong> {{ e.why }}</p>
         <p><strong>Qué hacer.</strong> {{ e.action }}</p>
@@ -49,7 +49,7 @@
     {% if exposures|length < 3 %}
     <p class="good-state">{% if exposures %}No vemos más puntos débiles destacables en tus respuestas.{% else %}No vemos puntos débiles destacables en tus respuestas.{% endif %} Mantén lo que ya haces bien y repite el Score dentro de un año.</p>
     {% endif %}
-    <div class="notice result-notice">{% icon "info" %}<p>Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.</p></div>
+    <p class="notice result-notice">Este resultado es orientativo y se basa en tus respuestas. No es una auditoría ni garantiza la seguridad de tu empresa.</p>
     <p class="result-print"><button type="button" class="btn btn--secondary btn--small" data-print hidden>Imprimir resultado</button></p>
   </div>
 </section>
@@ -58,15 +58,15 @@
   <div class="container">
     <h2>Riesgo por área</h2>
     <p class="muted">De 0 (sin riesgo apreciable) a 100 (máxima exposición), según tus respuestas.</p>
-    <div class="animate">{% include "includes/area_bars.html" %}</div>
+    {% include "includes/area_bars.html" %}
   </div>
 </section>
 
 <section class="section section--alt lead-section" id="recibir">
   <div class="container grid">
     <div class="span-5">
-      <h2>Recibe tu resultado por correo y una propuesta de llamada</h2>
-      <p class="muted">Te enviamos este resultado y te proponemos una llamada de 20 minutos para revisarlo. Sin compromiso.</p>
+      <h2>Recibe este resultado por correo</h2>
+      <p class="muted">También te propondremos una llamada de 20 minutos para revisarlo.</p>
     </div>
     <div class="span-7">
       {% if sent %}

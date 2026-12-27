@@ -1,6 +1,10 @@
 import re
+from html import unescape
 
 import pytest
+
+from apps.core.examples import SAMPLE_QUESTION, example_result
+from scoring.questions import EXAMPLE_ANSWERS, get_questionnaire
 
 pytestmark = pytest.mark.django_db
 
@@ -78,8 +82,18 @@ def test_json_ld(client):
 
 def test_ejemplo_de_inicio(client):
     html = client.get("/").content.decode()
-    assert "Ejemplo" in html and 'data-count-to="68"' in html
+    assert "Ejemplo" in html and 'data-index="68"' in html
     assert "122.223" in html and "incibe.es" in html
+
+
+def test_pregunta_de_muestra_en_inicio(client):
+    """La pregunta de Inicio sale del cuestionario vigente y coincide con el ejemplo."""
+    q = get_questionnaire().question(SAMPLE_QUESTION)
+    text = unescape(client.get("/").content.decode())
+    for expected in (q.text, q.exposure_title, q.why, q.action, *(o.text for o in q.options)):
+        assert expected in text
+    assert q.option(EXAMPLE_ANSWERS[SAMPLE_QUESTION]).factor > 0
+    assert q.exposure_title in {e.title for e in example_result().top_exposures}
 
 
 def test_robots(client):

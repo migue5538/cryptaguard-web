@@ -27,12 +27,12 @@ body {{ width: 1200px; height: 630px; background: #0D2B45; color: #fff; padding:
   display: flex; flex-direction: column; justify-content: space-between; font-family: Plex; }}
 .brand {{ display: flex; align-items: center; gap: 18px; font: 700 44px Archivo;
   letter-spacing: -0.02em; }}
-h1 {{ font: 650 64px/1.1 Archivo; letter-spacing: -0.02em; max-width: 960px; }}
+h1 {{ font: 650 64px/1.1 Archivo; letter-spacing: -0.01em; max-width: 960px; }}
 p {{ font-size: 28px; color: #C9D6E2; }}
 </style></head><body>
 <div class="brand">{MARK.format(w=72, c="#fff", n="#5FD3CC")}CryptaGuard</div>
-<h1>Descubre cuánto riesgo digital tiene tu empresa en 15 minutos</h1>
-<p>Score gratuito para pymes. Qué corregir antes de que un incidente te cueste dinero.</p>
+<h1>Mide el riesgo digital de tu empresa en 15 minutos</h1>
+<p>20 preguntas y las 3 cosas que conviene corregir primero. Gratis.</p>
 </body></html>"""
 
 ICON = f"""<!doctype html><html><head><style>{FONT_CSS}

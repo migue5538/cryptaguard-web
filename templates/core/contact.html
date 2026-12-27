@@ -29,11 +29,8 @@
       <p><strong>Llamada de 20 minutos</strong></p>
       <p>{% include "includes/call_button.html" %}</p>
       <div class="incident-callout">
-        {% icon "alert" %}
-        <div>
-          <p><strong>¿Estás sufriendo un incidente ahora?</strong></p>
-          <p><a href="{% url 'core:incident' %}">Qué hacer en los primeros minutos</a></p>
-        </div>
+        <p><strong>¿Estás sufriendo un incidente ahora?</strong></p>
+        <p><a href="{% url 'core:incident' %}">Qué hacer en los primeros minutos</a></p>
       </div>
     </aside>
   </div>

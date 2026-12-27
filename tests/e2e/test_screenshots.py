@@ -35,14 +35,14 @@ def test_capturas(live_server, new_page, results, partner, width):
     pages.update({f"score-resultado-{k}": v for k, v in results.items()})
     pages["score-preguntas"] = "/score/preguntas/"
     for name, path in pages.items():
-        # Sin animaciones para que las capturas muestren el estado final (índice y barras).
+        # Sin animaciones para que las capturas muestren el estado final.
         page = new_page(width, reduced_motion="reduce")
         page.goto(live_server.url + path, wait_until="networkidle")
         page.screenshot(path=str(SCREENSHOTS / f"{name}-{width}.png"), full_page=True)
         assert no_horizontal_overflow(page), f"{name} desborda en horizontal a {width}px"
         if name.startswith("score-resultado-"):
-            shown = page.locator("[data-count-to]").inner_text().strip()
-            assert shown == page.locator("[data-count-to]").get_attribute("data-count-to")
+            shown = page.locator("[data-index]").inner_text().strip()
+            assert shown == page.locator("[data-index]").get_attribute("data-index")
         # La propia 404 aparece en la consola como recurso no encontrado: es lo esperado.
         errors = [e for e in page.console_errors if not (name == "404" and "404" in e)]
         assert errors == [], (name, errors)
